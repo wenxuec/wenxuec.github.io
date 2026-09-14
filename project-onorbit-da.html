@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Assimilation at the Edge of Orbit - Wenxue Cao</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-0SMKQGJEXE');
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-scoped styles — self-contained, do not affect other pages */
+        .da-lead { font-size: 1.05rem; color: #334155; }
+        .da-callout {
+            background: #f0f9ff;
+            border-left: 4px solid #0369a1;
+            border-radius: 8px;
+            padding: 1.1rem 1.3rem;
+            margin: 1.25rem 0;
+            color: #0c4a6e;
+        }
+        .da-callout strong { color: #0c4a6e; }
+        .da-tier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .da-tier {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .da-tier:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .da-tier .da-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #0369a1, #38bdf8);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+        .da-tier h4 { color: #0c4a6e; font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .da-tier p { color: #475569; font-size: 0.92rem; margin: 0 0 0.6rem; }
+        .da-tier ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+        .da-tier li { color: #475569; font-size: 0.88rem; margin-bottom: 0.35rem; }
+        .da-table-wrap { overflow-x: auto; }
+        table.da-compare {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 640px;
+        }
+        table.da-compare th, table.da-compare td {
+            text-align: left;
+            padding: 0.7rem 0.85rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        table.da-compare thead th {
+            background: #0c4a6e;
+            color: white;
+            font-weight: 600;
+            border-bottom: none;
+        }
+        table.da-compare thead th:first-child { border-top-left-radius: 8px; }
+        table.da-compare thead th:last-child { border-top-right-radius: 8px; }
+        table.da-compare tbody th {
+            color: #0c4a6e;
+            font-weight: 600;
+            background: #f8fafc;
+            white-space: nowrap;
+        }
+        table.da-compare tbody tr:hover td { background: #f0f9ff; }
+        .da-tag-row { margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Wenxue Cao</a>
+            <ul class="nav-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#research">Research</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#publications">Publications</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="project-page">
+        <div class="project-header">
+            <a href="index.html#projects" class="back-link">← Back to Projects</a>
+            <h1>Data Assimilation at the Edge of Orbit</h1>
+            <p class="project-subtitle">Making real-time model updating transferable across geoscience and remote sensing — through commercial tasking and on-board edge computing</p>
+        </div>
+
+        <div class="project-content">
+
+            <!-- Overview -->
+            <section class="project-section">
+                <h2>The Core Idea</h2>
+                <p class="da-lead">Every simulation drifts. Whatever produces the forecast — a physics-based model, a big-data statistical model, or a modern AI / geospatial foundation model — its state slowly diverges from the real world. <strong>Observations are what pull it back.</strong> Data assimilation (DA) is the general, model-agnostic machinery for that correction: it fuses a model's prediction (the prior) with noisy observations (the likelihood) to produce a better estimate (the posterior), together with an honest measure of the uncertainty that remains.</p>
+                <p>My doctoral work applies Bayesian, ensemble-based DA to <strong>glacier mass balance</strong> in the Arctic. But the mathematics never knew it was looking at a glacier. The same update that corrects an ice model with a satellite albedo retrieval can correct a flood model with a water-extent map, an air-quality model with a plume detection, or an ML surrogate with any stream of measurements. This project explores that <strong>transferability</strong> — and argues that the real frontier is no longer the assimilation math, but the <em>latency of the observation pipeline that feeds it</em>.</p>
+                <div class="da-callout">
+                    <strong>The thesis in one line:</strong> DA already works for almost any model in almost any remote-sensing domain. What limits its impact is how fast a fresh observation can reach the update. Commercial tasking collapses <em>revisit</em> latency; on-board edge computing collapses <em>downlink and processing</em> latency. Together they turn periodic, after-the-fact correction into a near-real-time control loop.
+                </div>
+            </section>
+
+            <!-- The loop -->
+            <section class="project-section">
+                <h2>The Assimilation Loop</h2>
+                <p>DA is not a one-shot calculation — it is a loop. Its value compounds when the loop closes quickly and, crucially, when the final <em>action</em> can include re-pointing the sensor that feeds the next cycle.</p>
+                <div class="value-chain">
+                    <div class="chain-step">
+                        <div class="chain-icon">🛰️</div>
+                        <h4>Observe</h4>
+                        <p>Sensor captures a scene (optical, SAR, thermal, hyperspectral)</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="chain-icon">⚙️</div>
+                        <h4>Extract</h4>
+                        <p>Turn raw pixels into the observable the model needs</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="chain-icon">🔀</div>
+                        <h4>Assimilate</h4>
+                        <p>Fuse model prior with the observation → corrected state + uncertainty</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="chain-icon">📈</div>
+                        <h4>Forecast</h4>
+                        <p>Propagate the updated state forward in time</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-step">
+                        <div class="chain-icon">🎯</div>
+                        <h4>Act &amp; Retask</h4>
+                        <p>Trigger a decision — and re-point or re-orbit the sensor for the next pass</p>
+                    </div>
+                </div>
+                <p>In today's workflows the arrows between <em>Observe</em> and <em>Assimilate</em> can take hours to days: the satellite must be in range of a ground station, downlink a large raw image, and wait for ground processing. The two-tier architecture below attacks exactly those arrows.</p>
+            </section>
+
+            <!-- Model agnostic -->
+            <section class="project-section">
+                <h2>Model-Agnostic by Design — and AI-Native</h2>
+                <p>A common misconception is that DA belongs to physics-based modeling. It does not. DA sits <strong>above</strong> the model layer: it only requires (1) something that produces a prediction with an uncertainty, and (2) an observation operator that maps model state to what the sensor sees. The forecast engine underneath can be anything.</p>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <div class="component-icon">PDE</div>
+                        <h4>Physics-based models</h4>
+                        <p>Energy-balance, hydrological, atmospheric, or ocean models — the classic DA setting.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">ML</div>
+                        <h4>ML surrogates &amp; emulators</h4>
+                        <p>Fast neural approximations of expensive physics — assimilated exactly like the model they replace.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">FM</div>
+                        <h4>Geospatial foundation models</h4>
+                        <p>Large pre-trained Earth-observation models whose predictions still need observations to stay anchored to reality.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">HYB</div>
+                        <h4>Hybrid physics + AI</h4>
+                        <p>Physics core with learned corrections — increasingly the state of the art.</p>
+                    </div>
+                </div>
+                <p style="margin-top:1.2rem;">AI is not a competitor to DA here — it enters at <strong>three</strong> distinct layers, and edge computing makes each of them deployable on-orbit:</p>
+                <ul>
+                    <li><strong>As the forecast model</strong> — an ML surrogate or foundation model produces the prior.</li>
+                    <li><strong>As the observation operator</strong> — a CNN turns raw imagery into the physical observable (flood extent, snow-covered area, plume concentration) that the update consumes.</li>
+                    <li><strong>As part of the assimilator itself</strong> — learned gain matrices, differentiable / end-to-end DA, and neural bias correction.</li>
+                </ul>
+                <div class="da-callout">
+                    <strong>The key point you raised:</strong> no matter what generates the simulation, it needs observations to be corrected. So even the <em>modest</em> version of this idea — keep the model on the ground but do the observation processing on the satellite and downlink only the finished observable — is already a large gain, because it removes the slowest, heaviest link in the chain.
+                </div>
+            </section>
+
+            <!-- Two-tier architecture -->
+            <section class="project-section">
+                <h2>A Two-Tier Architecture</h2>
+                <p>The proposal is deliberately staged: an incremental, low-risk tier that is feasible with today's flight hardware, and an ambitious tier that turns a satellite into an autonomous scientific agent.</p>
+                <div class="da-tier-grid">
+                    <div class="da-tier">
+                        <span class="da-badge">Tier 1 · Near-term</span>
+                        <h4>On-board observation pre-processing</h4>
+                        <p>The satellite does not downlink terabytes of raw imagery. On-board edge compute runs the observation operator in orbit and sends home <em>only the extracted observable</em> — a few numbers or a thin map per scene — ready to drop straight into a ground-side assimilation.</p>
+                        <ul>
+                            <li>Cuts downlink volume by orders of magnitude</li>
+                            <li>Model and assimilation stay on the ground → easy to validate and update</li>
+                            <li>Cloud/quality screening on-board avoids wasting passes on unusable frames</li>
+                            <li><strong>Already demonstrated:</strong> ESA's Φ-sat-1 (2020) ran the first on-board AI to filter cloudy imagery before downlink; Φ-sat-2 (2024) made on-board apps re-programmable in flight</li>
+                        </ul>
+                    </div>
+                    <div class="da-tier">
+                        <span class="da-badge">Tier 2 · Advanced</span>
+                        <h4>On-board end-to-end assimilation</h4>
+                        <p>The model <em>and</em> the assimilation live on the spacecraft. Observations are captured, assimilated, and used to update the forecast entirely in orbit; only the analysis or the decision is downlinked. The loop closes without ever touching the ground — enabling autonomous action: change the observing mode, re-point, or maneuver to chase the phenomenon.</p>
+                        <ul>
+                            <li>Near-zero observation-to-update latency</li>
+                            <li>Autonomous retasking: the satellite decides what to look at next</li>
+                            <li>Constellation-level coordination — one satellite's analysis cues another (a "sensor web")</li>
+                            <li><strong>Precedent exists:</strong> NASA's Autonomous Sciencecraft Experiment on EO-1 autonomously detected volcanic eruptions and floods and re-tasked the spacecraft to capture them</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section class="project-section">
+                <h2>Where the Latency Hides</h2>
+                <p>Comparing the conventional pipeline against the two tiers makes the trade-offs explicit. Each step up buys latency and autonomy at the cost of on-board complexity.</p>
+                <div class="da-table-wrap">
+                    <table class="da-compare">
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th>Conventional ground DA</th>
+                                <th>Tier 1 · Edge pre-processing</th>
+                                <th>Tier 2 · On-board DA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Observation → update latency</th>
+                                <td>Hours to days</td>
+                                <td>Minutes to hours</td>
+                                <td>Seconds to minutes</td>
+                            </tr>
+                            <tr>
+                                <th>Downlink volume</th>
+                                <td>Full raw imagery</td>
+                                <td>Extracted observable only</td>
+                                <td>Analysis / decision only</td>
+                            </tr>
+                            <tr>
+                                <th>On-board compute burden</th>
+                                <td>Minimal</td>
+                                <td>Moderate (inference)</td>
+                                <td>High (model + assimilation)</td>
+                            </tr>
+                            <tr>
+                                <th>Autonomy</th>
+                                <td>None — human/ground in the loop</td>
+                                <td>Low — smarter downlink</td>
+                                <td>High — self-tasking, maneuvering</td>
+                            </tr>
+                            <tr>
+                                <th>Main cost driver</th>
+                                <td>Tasking + ground processing</td>
+                                <td>Tasking + flight compute</td>
+                                <td>Flight compute, power, validation</td>
+                            </tr>
+                            <tr>
+                                <th>Maturity</th>
+                                <td>Operational</td>
+                                <td>Demonstrated in orbit</td>
+                                <td>Early / experimental</td>
+                            </tr>
+                            <tr>
+                                <th>Best fit</th>
+                                <td>Slow, large-scale processes</td>
+                                <td>Bandwidth-limited monitoring</td>
+                                <td>Fast, transient, decision-critical events</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Assumptions -->
+            <section class="project-section">
+                <h2>Working Assumptions</h2>
+                <p>The reasoning below rests on a set of assumptions that already hold, or are credibly on their way, in 2026.</p>
+                <div class="theme-grid">
+                    <div class="theme-card">
+                        <h4>Revisit is a solved problem — for a price</h4>
+                        <p>Commercial constellations (Planet, BlackSky and peers) offer sub-daily to intraday tasking, so temporal gaps are now a budget question, not a physical limit.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Flight compute is capable enough</h4>
+                        <p>Radiation-tolerant AI accelerators (VPUs, space-grade GPUs/FPGAs) can already run non-trivial neural inference in orbit, as Φ-sat demonstrated.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>The observable is small</h4>
+                        <p>What DA actually needs — a snow-cover fraction, a flood mask, a plume concentration — is tiny compared with the raw scene, so moving the extraction upstream pays off.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Models can be made light</h4>
+                        <p>Reduced-order models, ML surrogates, and local sub-domains make it plausible to run a forecast + assimilation step within an on-board power/compute budget.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Uncertainty travels with the estimate</h4>
+                        <p>Ensemble or Bayesian methods provide the error bars that any downstream decision (or retasking trigger) needs to be trustworthy.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Value scales with timeliness</h4>
+                        <p>For a large class of hazards, the worth of an observation decays fast — a correction that arrives in minutes is worth far more than one that arrives in days.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feasibility cases -->
+            <section class="project-section">
+                <h2>Feasibility Cases Across Domains</h2>
+                <p>The same loop, re-pointed at different problems. Each case pairs a concrete observable with the model it would update and the tier that fits best.</p>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <div class="component-icon">❄️</div>
+                        <h4>Cryosphere &amp; snow</h4>
+                        <p>On-board snow-covered-area or albedo retrieval updates a mass-balance / melt model — my home domain, and the natural first testbed.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🌊</div>
+                        <h4>Flood forecasting</h4>
+                        <p>SAR-derived water extent assimilated into a hydrodynamic model; Tier 2 lets the satellite re-point to a breaking flood front in real time.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🔥</div>
+                        <h4>Wildfire spread</h4>
+                        <p>Thermal hotspot detection updates a fire-spread model; autonomous retasking tracks an active front between passes.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">💨</div>
+                        <h4>Methane &amp; GHG plumes</h4>
+                        <p>On-board plume detection and quantification updates an emission/transport model — flagging leaks in minutes, not weeks.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🌱</div>
+                        <h4>Agriculture &amp; soil moisture</h4>
+                        <p>Vegetation and moisture indices assimilated into crop / land-surface models for yield and drought forecasting.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🌋</div>
+                        <h4>Volcanic ash &amp; aviation</h4>
+                        <p>Eruption and ash detection updates a dispersion model to re-route aircraft — the exact scenario EO-1's autonomy first proved.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🦠</div>
+                        <h4>Water quality &amp; algal blooms</h4>
+                        <p>Ocean-colour retrievals assimilated into biogeochemical models to nowcast harmful blooms for fisheries and drinking water.</p>
+                    </div>
+                    <div class="component-card">
+                        <div class="component-icon">🌫️</div>
+                        <h4>Air quality</h4>
+                        <p>Aerosol / trace-gas columns update chemical-transport models for rapid pollution nowcasts over cities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Constraints -->
+            <section class="project-section">
+                <h2>Costs &amp; Honest Constraints</h2>
+                <p>The vision is compelling, but its limits are real and deserve to be named alongside the upside.</p>
+                <div class="theme-grid">
+                    <div class="theme-card">
+                        <h4>Tasking cost</h4>
+                        <p>High-revisit commercial imaging is a recurring expense; the value of low latency has to justify it, case by case.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Power, compute &amp; radiation</h4>
+                        <p>On-board budgets are tight and the space environment is hostile — Tier 2 models must be small, robust, and fault-tolerant.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Validation &amp; trust</h4>
+                        <p>A model that assimilates and acts autonomously in orbit is hard to audit; uncertainty bounds and safe-mode fallbacks are non-negotiable.</p>
+                    </div>
+                    <div class="theme-card">
+                        <h4>Updating flight software</h4>
+                        <p>Physics, sensors, and calibration drift — the on-board stack must be re-programmable in flight (as Φ-sat-2 showed).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transferability closing -->
+            <section class="project-section">
+                <h2>Why This Transfers</h2>
+                <p>The argument is not about glaciers, and not about any single mission. It is that a <strong>method I developed for one narrow scientific problem is, at its core, a general control loop for keeping any model honest against reality</strong> — and that two maturing technologies, commercial tasking and on-board edge computing, are removing the latency that has kept that loop slow. The same design drops into agency missions at NASA or ESA and into commercial constellations alike, wherever timeliness and the ability to act on an observation are worth paying for. The assimilation math is ready. The observation pipeline is finally catching up.</p>
+            </section>
+
+            <!-- Learn More -->
+            <section class="project-section">
+                <h2>References &amp; Further Reading</h2>
+                <div class="learn-more-box">
+                    <p>ESA Φ-sat-1 — first on-board AI on an Earth-observation satellite: <a href="https://www.esa.int/Applications/Observing_the_Earth/Phsat/Artificial_Intelligence_for_Earth_observation" class="inline-link" target="_blank">esa.int</a></p>
+                    <p>NASA Autonomous Sciencecraft Experiment (EO-1) — on-board detection &amp; autonomous retasking: <a href="https://ntrs.nasa.gov/citations/20060043562" class="inline-link" target="_blank">ntrs.nasa.gov</a></p>
+                    <p>Commercial tasking constellations: <a href="https://www.planet.com/" class="inline-link" target="_blank">Planet Labs</a> · <a href="https://www.blacksky.com/" class="inline-link" target="_blank">BlackSky</a></p>
+                    <p>Foundational work in my own domain: <a href="https://doi.org/10.1017/jog.2025.10101" class="inline-link" target="_blank">Bayesian data assimilation on an Arctic glacier (Journal of Glaciology, 2025)</a></p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wenxue Cao. All rights reserved.</p>
+    </footer>
+</body>
+</html>
