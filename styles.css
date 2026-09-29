@@ -14,35 +14,66 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Page background: warm survey-map ground.
+   Page background — calm reading surface, decoration only in the gutters.
 
-   A generated SVG of irregular concentric contour lines — the way glacier
-   topography is drawn on a field survey sheet — laid under the whole site
-   at low opacity over a warm off-white. It echoes the contour motif already
-   used in the hero, and warms the page without competing with the blue
-   accent colour.
+   Design rules this follows (learned the hard way from v1, which tiled a
+   contour line pattern under the body copy and made text shimmer):
 
-   To retune: --bg-ink (line colour), --bg-strength (0 = off), --bg-scale.
-   To swap the artwork entirely, replace img/bg-contours.svg.
+     1. Decoration is never the surface under body text. Content panels sit
+        on a near-solid ground; the atmosphere shows in the page margins and
+        between sections.
+     2. Low spatial frequency only. Large, soft luminous fields — nothing
+        repeating at a scale anywhere near glyph size, which is what makes a
+        line pattern fight with text.
+     3. Texture comes from fine grain, not from lines. Grain sits far below
+        letterform frequency, so it reads as paper rather than as pattern.
+     4. Warmth without a colour clash: sand and amber blooms, one cool blue
+        bloom to tie back to the accent colour.
+
+   Tuning: --bg-warm / --bg-cool (bloom colours), --bg-bloom (intensity,
+   0 disables), --grain (paper texture, 0 disables).
    ───────────────────────────────────────────────────────────────────────── */
 :root {
-    --page-bg: #faf7f1;          /* warm off-white, replaces cold #f8fafc */
-    --page-bg-card: 0.74;        /* opacity of content panels over the pattern */
-    --bg-strength: 0.55;         /* overall visibility of the contour artwork */
-    --bg-scale: 1100px;          /* tile width */
+    --page-bg:    #faf8f4;   /* warm off-white reading ground */
+    --panel:      0.96;      /* content panels stay near-solid on purpose */
+    --bg-warm:    201, 160, 104;   /* sand / amber */
+    --bg-cool:    56, 189, 248;    /* site accent blue, used sparingly */
+    --bg-bloom:   1;         /* overall bloom intensity multiplier */
+    --grain:      0.035;     /* paper grain opacity */
 }
 
+/* Layer 1 — large soft blooms, fixed behind everything.
+   Each is far larger than a text block, so nothing structured ever lands
+   under a paragraph. */
 body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: var(--bg-bloom);
+    background:
+        radial-gradient(60% 45% at 12% 8%,
+            rgba(var(--bg-warm), 0.22) 0%, rgba(var(--bg-warm), 0) 70%),
+        radial-gradient(55% 40% at 92% 26%,
+            rgba(var(--bg-warm), 0.16) 0%, rgba(var(--bg-warm), 0) 72%),
+        radial-gradient(70% 50% at 78% 88%,
+            rgba(var(--bg-cool), 0.10) 0%, rgba(var(--bg-cool), 0) 70%),
+        radial-gradient(50% 38% at 22% 68%,
+            rgba(var(--bg-warm), 0.13) 0%, rgba(var(--bg-warm), 0) 72%);
+}
+
+/* Layer 2 — fine paper grain. High frequency but no structure, so it adds
+   tactility without competing with type. */
+body::after {
     content: '';
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url('img/bg-contours.svg');
-    background-size: var(--bg-scale) auto;
-    background-position: center top;
-    background-repeat: repeat;
-    opacity: var(--bg-strength);
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
 }
 
 /* Navigation */
@@ -336,7 +367,7 @@ nav {
 
 /* Methodology Section */
 .methodology-section {
-    background: linear-gradient(180deg, rgba(240,249,255,0.62) 0%, rgba(250,247,241,0.62) 100%);
+    background: linear-gradient(180deg, rgba(240,249,255,0.85) 0%, rgba(250,248,244,0.85) 100%);
     max-width: 100%;
     padding: 5rem calc((100% - 1200px) / 2 + 2rem);
 }
@@ -456,7 +487,7 @@ nav {
 
 /* Skills Section - Inline */
 .skills-section {
-    background: rgba(250, 247, 241, 0.55);
+    background: rgba(250, 248, 244, 0.85);
     padding: 3rem 2rem;
 }
 
@@ -489,7 +520,7 @@ nav {
 /* Contact */
 #contact {
     text-align: left;
-    background: linear-gradient(180deg, rgba(250,247,241,0.6) 0%, rgba(240,249,255,0.6) 100%);
+    background: linear-gradient(180deg, rgba(250,248,244,0.85) 0%, rgba(240,249,255,0.85) 100%);
     max-width: 1200px;
     margin: 0 auto;
     padding: 5rem 2rem;
@@ -1069,12 +1100,12 @@ nav {
 
 /* Section background wrappers — translucent so the contour ground reads through */
 .bg-white-section {
-    background: rgba(255, 255, 255, var(--page-bg-card));
+    background: rgba(255, 255, 255, var(--panel));
     width: 100%;
 }
 
 .bg-alt-section {
-    background: rgba(244, 240, 232, var(--page-bg-card));
+    background: rgba(247, 243, 236, var(--panel));
     width: 100%;
     border-top: 1px solid #ece5da;
     border-bottom: 1px solid #ece5da;
