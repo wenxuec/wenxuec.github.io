@@ -189,7 +189,7 @@
                     <li><strong>As part of the assimilator itself</strong> — learned gain matrices, differentiable / end-to-end DA, and neural bias correction.</li>
                 </ul>
                 <div class="da-callout">
-                    <strong>The key point you raised:</strong> no matter what generates the simulation, it needs observations to be corrected. So even the <em>modest</em> version of this idea — keep the model on the ground but do the observation processing on the satellite and downlink only the finished observable — is already a large gain, because it removes the slowest, heaviest link in the chain.
+                    <strong>The key point:</strong> no matter what generates the simulation, it needs observations to be corrected. So even the <em>modest</em> version of this idea — keep the model on the ground but do the observation processing on the satellite and downlink only the finished observable — is already a large gain, because it removes the slowest, heaviest link in the chain.
                 </div>
             </section>
 
@@ -207,6 +207,7 @@
                             <li>Model and assimilation stay on the ground → easy to validate and update</li>
                             <li>Cloud/quality screening on-board avoids wasting passes on unusable frames</li>
                             <li><strong>Already demonstrated:</strong> ESA's Φ-sat-1 (2020) ran the first on-board AI to filter cloudy imagery before downlink; Φ-sat-2 (2024) made on-board apps re-programmable in flight</li>
+                            <li><strong>Already commercial:</strong> Planet's Pelican satellites fly NVIDIA Jetson Orin modules. In March 2026, Pelican-4 imaged an airport over Alice Springs from 500 km, ran object detection on board in about half a second, and downlinked geo-rectified GeoJSON rather than the scene — cutting time-to-insight from hours to minutes</li>
                         </ul>
                     </div>
                     <div class="da-tier">
@@ -296,7 +297,7 @@
                     </div>
                     <div class="theme-card">
                         <h4>Flight compute is capable enough</h4>
-                        <p>Radiation-tolerant AI accelerators (VPUs, space-grade GPUs/FPGAs) can already run non-trivial neural inference in orbit, as Φ-sat demonstrated.</p>
+                        <p>AI accelerators now fly: ESA's Φ-sat proved on-board neural inference, and Planet's Pelican fleet operates NVIDIA Jetson Orin modules running detection models in orbit today. This assumption is no longer forward-looking.</p>
                     </div>
                     <div class="theme-card">
                         <h4>The observable is small</h4>
@@ -392,7 +393,8 @@
             <!-- Transferability closing -->
             <section class="project-section">
                 <h2>Why This Transfers</h2>
-                <p>The argument is not about glaciers, and not about any single mission. It is that a <strong>method I developed for one narrow scientific problem is, at its core, a general control loop for keeping any model honest against reality</strong> — and that two maturing technologies, commercial tasking and on-board edge computing, are removing the latency that has kept that loop slow. The same design drops into agency missions at NASA or ESA and into commercial constellations alike, wherever timeliness and the ability to act on an observation are worth paying for. The assimilation math is ready. The observation pipeline is finally catching up.</p>
+                <p>The argument is not about glaciers, and not about any single mission. It is that a <strong>method I developed for one narrow scientific problem is, at its core, a general control loop for keeping any model honest against reality</strong> — and that two maturing technologies, commercial tasking and on-board edge computing, are removing the latency that has kept that loop slow. The same design drops into agency missions at NASA or ESA and into commercial constellations alike, wherever timeliness and the ability to act on an observation are worth paying for.</p>
+                <p><strong>Tier 1 is no longer a proposal.</strong> A commercial operator is already extracting the observable in orbit and downlinking the product instead of the picture. What has not yet been built is the step that follows: letting the model and the assimilation ride along, so the satellite does not just report what it sees but updates its own forecast and decides what to look at next. The assimilation math is ready. The hardware has arrived. The missing piece is putting them in the same box.</p>
             </section>
 
             <!-- Learn More -->
@@ -401,6 +403,7 @@
                 <div class="learn-more-box">
                     <p>ESA Φ-sat-1 — first on-board AI on an Earth-observation satellite: <a href="https://www.esa.int/Applications/Observing_the_Earth/Phsat/Artificial_Intelligence_for_Earth_observation" class="inline-link" target="_blank">esa.int</a></p>
                     <p>NASA Autonomous Sciencecraft Experiment (EO-1) — on-board detection &amp; autonomous retasking: <a href="https://ntrs.nasa.gov/citations/20060043562" class="inline-link" target="_blank">ntrs.nasa.gov</a></p>
+                    <p>Planet Pelican-4 — AI object detection run on board with NVIDIA Jetson Orin (March 2026): <a href="https://www.satellitetoday.com/imagery-and-sensing/2026/04/07/planet-details-ai-driven-object-detection-onboard-pelican-4-satellite/" class="inline-link" target="_blank">Via Satellite</a></p>
                     <p>Commercial tasking constellations: <a href="https://www.planet.com/" class="inline-link" target="_blank">Planet Labs</a> · <a href="https://www.blacksky.com/" class="inline-link" target="_blank">BlackSky</a></p>
                     <p>Foundational work in my own domain: <a href="https://doi.org/10.1017/jog.2025.10101" class="inline-link" target="_blank">Bayesian data assimilation on an Arctic glacier (Journal of Glaciology, 2025)</a></p>
                 </div>
