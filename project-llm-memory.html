@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compiling Intelligence: How LLM Self-Generated Memory Elevates Vertical Agent Applications - Wenxue Cao</title>
+    <meta name="description" content="An essay on why language models may work better when they write their own memory.">
+    <link rel="canonical" href="https://wenxuec.github.io/project-llm-memory.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Compiling Intelligence: How LLM Self-Generated Memory Elevates Vertical Agent Applications">
+    <meta property="og:description" content="An essay on why language models may work better when they write their own memory.">
+    <meta property="og:url" content="https://wenxuec.github.io/project-llm-memory.html">
+    <meta property="og:image" content="https://wenxuec.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="taiji.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
     <script>
@@ -27,9 +39,9 @@
         .article-body h2 {
             margin-top: 2.5rem;
             margin-bottom: 1rem;
-            color: #0c4a6e;
+            color: #10181f;
             font-size: 1.4rem;
-            border-bottom: 2px solid #e0f2fe;
+            border-bottom: 2px solid #e4eced;
             padding-bottom: 0.4rem;
         }
         .article-body h3 {
@@ -42,11 +54,11 @@
             display: flex;
             gap: 1.5rem;
             flex-wrap: wrap;
-            color: #64748b;
+            color: #53626c;
             font-size: 0.9rem;
             margin-bottom: 2rem;
             padding-bottom: 1.5rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
         }
         .tag-row {
             display: flex;
@@ -55,8 +67,8 @@
             margin-bottom: 2rem;
         }
         .tag {
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #e4eced;
+            color: #23637f;
             padding: 0.2rem 0.7rem;
             border-radius: 20px;
             font-size: 0.8rem;
@@ -64,8 +76,8 @@
         }
         /* Quote blocks */
         .x-quote {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #f2f6f6;
+            border: 1px solid #d3dddf;
             border-left: 4px solid #1d9bf0;
             border-radius: 0 10px 10px 0;
             padding: 1rem 1.4rem;
@@ -80,7 +92,7 @@
         }
         .x-quote .x-author span {
             font-weight: 400;
-            color: #64748b;
+            color: #53626c;
         }
         .x-quote p {
             margin: 0.4rem 0 0.6rem 0;
@@ -93,7 +105,7 @@
         }
         /* Concept box */
         .concept-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background: linear-gradient(135deg, #f2f6f6 0%, #e4eced 100%);
             border-left: 4px solid #0ea5e9;
             border-radius: 0 8px 8px 0;
             padding: 1.2rem 1.5rem;
@@ -101,7 +113,7 @@
         }
         .concept-box strong {
             display: block;
-            color: #0c4a6e;
+            color: #10181f;
             margin-bottom: 0.4rem;
             font-size: 0.88rem;
             text-transform: uppercase;
@@ -118,7 +130,7 @@
         .comparison-card {
             padding: 1.2rem;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d3dddf;
         }
         .comparison-card.old { background: #fff7f7; border-color: #fecaca; }
         .comparison-card.new { background: #f0fdf4; border-color: #bbf7d0; }
@@ -140,18 +152,18 @@
             font-size: 0.9rem;
         }
         .benchmark-table th {
-            background: #0c4a6e;
+            background: #10181f;
             color: white;
             padding: 0.6rem 1rem;
             text-align: left;
         }
         .benchmark-table td {
             padding: 0.5rem 1rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
         }
-        .benchmark-table tr:nth-child(even) { background: #f8fafc; }
+        .benchmark-table tr:nth-child(even) { background: #f2f6f6; }
         .benchmark-table tr.highlight { background: #d1fae5; font-weight: 600; }
-        .benchmark-table tr.lowlight { background: #fff7f7; color: #94a3b8; }
+        .benchmark-table tr.lowlight { background: #fff7f7; color: #53626c; }
         /* Memory diagram */
         .memory-diagram {
             display: flex;
@@ -161,7 +173,7 @@
             flex-wrap: wrap;
             margin: 2rem 0;
             padding: 1.5rem;
-            background: #f8fafc;
+            background: #f2f6f6;
             border-radius: 12px;
         }
         .mem-node {
@@ -176,27 +188,27 @@
         .mem-node.process { background: #ede9fe; color: #5b21b6; border: 2px solid #c4b5fd; }
         .mem-node.store { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
         .mem-node.retrieve { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
-        .mem-arrow { color: #94a3b8; font-size: 1.3rem; font-weight: bold; }
+        .mem-arrow { color: #53626c; font-size: 1.3rem; font-weight: bold; }
         /* System cards */
         .system-card {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d3dddf;
             border-radius: 10px;
             padding: 1.2rem 1.5rem;
             margin: 1rem 0;
             box-shadow: 0 1px 4px rgba(0,0,0,0.06);
         }
-        .system-card h4 { margin: 0 0 0.5rem 0; color: #0c4a6e; font-size: 1rem; }
+        .system-card h4 { margin: 0 0 0.5rem 0; color: #10181f; font-size: 1rem; }
         .system-card p { margin: 0; font-size: 0.9rem; color: #374151; }
         .system-card .sys-date {
             font-size: 0.78rem;
-            color: #94a3b8;
+            color: #53626c;
             margin-bottom: 0.4rem;
             display: block;
         }
         /* Reference list */
         .ref-list {
-            background: #f8fafc;
+            background: #f2f6f6;
             border-radius: 10px;
             padding: 1.5rem;
             margin-top: 2rem;
@@ -204,12 +216,12 @@
         .ref-list h2 { margin-top: 0; }
         .ref-item {
             padding: 0.7rem 0;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
             font-size: 0.88rem;
             line-height: 1.6;
         }
         .ref-item:last-child { border-bottom: none; }
-        .ref-item a { color: #0c4a6e; }
+        .ref-item a { color: #10181f; }
         .ref-type {
             display: inline-block;
             font-size: 0.72rem;
@@ -225,7 +237,7 @@
         @media print {
             nav, footer, .back-link { display: none; }
             .project-page { padding-top: 0; }
-            a[href]:after { content: " (" attr(href) ")"; font-size: 0.78em; color: #64748b; }
+            a[href]:after { content: " (" attr(href) ")"; font-size: 0.78em; color: #53626c; }
         }
         @media (max-width: 600px) {
             .comparison-grid { grid-template-columns: 1fr; }
@@ -234,33 +246,33 @@
     </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Wenxue Cao</a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#research">Research</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#publications">Publications</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+    <nav class="top" aria-label="Main">
+        <div class="wrap">
+            <a class="name" href="index.html"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
+            <ul><li><a href="index.html#path">Path</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
         </div>
     </nav>
 
     <div class="project-page">
         <div class="project-header">
-            <a href="index.html#projects" class="back-link">← Back to Projects</a>
+            <a href="index.html#work" class="back-link">← Back to work</a>
             <h1>Compiling Intelligence: How LLM Self-Generated Memory Elevates Vertical Agent Applications</h1>
             <p class="project-subtitle">Why machines should write their own context — and why it works better</p>
         </div>
+        <dl class="update">
+            <div><dt>Prior <span>P(<i>A</i>)</span></dt><dd>Give a model a library written by people and let it look things up.</dd></div>
+            <div><dt>Evidence <span><i>B</i></span></dt><dd>Studies and products from 2023 to 2026 in which agents write, link and revise their own notes.</dd></div>
+            <div><dt>Posterior <span>P(<i>A</i>|<i>B</i>)</span></dt><dd>Memory that a model writes and keeps updating can serve it better than a fixed library.</dd></div>
+        </dl>
+
 
         <div class="project-content">
             <div class="article-body">
 
                 <div class="article-meta">
-                    <span>📅 April 2026 · Updated August 2026</span>
-                    <span>✍️ Wenxue Cao</span>
-                    <span>🏷️ AI · LLM Agents · Memory Systems</span>
+                    <span>April 2026 · Updated August 2026</span>
+                    <span>Wenxue Cao</span>
+                    <span>AI · LLM Agents · Memory Systems</span>
                 </div>
 
                 <div class="tag-row">
@@ -617,7 +629,8 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Wenxue Cao. All rights reserved.</p>
+        <p><a href="index.html#work">More work</a> &nbsp; <a href="index.html#contact">Contact</a></p>
+        <p>&copy; 2026 Wenxue Cao</p>
     </footer>
 </body>
 </html>

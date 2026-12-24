@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bayesian Data Assimilation on Arctic Glaciers - Wenxue Cao</title>
+    <meta name="description" content="How Bayesian data assimilation shows which observations of an Arctic glacier are worth making, and when.">
+    <link rel="canonical" href="https://wenxuec.github.io/project-bayesian.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bayesian Data Assimilation on Arctic Glaciers">
+    <meta property="og:description" content="How Bayesian data assimilation shows which observations of an Arctic glacier are worth making, and when.">
+    <meta property="og:url" content="https://wenxuec.github.io/project-bayesian.html">
+    <meta property="og:image" content="https://wenxuec.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="taiji.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
     <script>
@@ -15,148 +27,75 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Wenxue Cao</a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#research">Research</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#publications">Publications</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+    <nav class="top" aria-label="Main">
+        <div class="wrap">
+            <a class="name" href="index.html"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
+            <ul><li><a href="index.html#path">Path</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
         </div>
     </nav>
 
     <div class="project-page">
         <div class="project-header">
-            <a href="index.html#projects" class="back-link">← Back to Projects</a>
+            <a href="index.html#work" class="back-link">← Back to work</a>
             <h1>Bayesian Data Assimilation on Arctic Glaciers</h1>
-            <p class="project-subtitle">Learning from Large Ensemble Twin Experiments</p>
+            <p class="project-subtitle">Which observations of a glacier are worth making, and when?</p>
         </div>
+        <dl class="update">
+            <div><dt>Prior <span>P(<i>A</i>)</span></dt><dd>A physics-based model already gives a plausible glacier, with unknown errors in its weather and parameters.</dd></div>
+            <div><dt>Evidence <span><i>B</i></span></dt><dd>Observations of albedo, snow depth and surface temperature, tested in experiments where the truth is known.</dd></div>
+            <div><dt>Posterior <span>P(<i>A</i>|<i>B</i>)</span></dt><dd>Combining observations helps, and choosing the right moment matters as much as collecting more of them.</dd></div>
+        </dl>
+
 
         <div class="project-content">
-            <!-- Overview -->
             <section class="project-section">
-                <h2>Overview</h2>
-                <p>This research develops Bayesian data assimilation methods to improve predictions of Arctic glacier mass balance by optimally combining observational data with physical models.</p>
+                <h2>The question</h2>
+                <p>A glacier gains mass from snow and loses it to melt. That yearly budget, the surface mass balance, matters for sea level and for freshwater, but models of it carry errors from uncertain weather and uncertain parameters. Measurements could correct them, yet in the high Arctic each one is hard to get.</p>
+                <p>So which measurements are worth making? How many, how precise, and when?</p>
             </section>
-
-            <!-- Workflow Diagram -->
             <section class="project-section">
-                <h2>Methodology Workflow</h2>
+                <h2>How it works</h2>
                 <div class="workflow-container">
-                    <div class="workflow-step">
-                        <div class="step-number">1</div>
-                        <div class="step-content">
-                            <h4>Prior Model</h4>
-                            <p>Glacier dynamics simulation with initial parameter estimates</p>
-                        </div>
-                    </div>
+                    <div class="workflow-step"><div class="step-content"><h4>Simulate</h4><p>Run a large ensemble of a full energy balance model of Kongsvegen glacier, Svalbard</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step">
-                        <div class="step-number">2</div>
-                        <div class="step-content">
-                            <h4>Observations</h4>
-                            <p>Satellite & in-situ measurements from Svalbard</p>
-                        </div>
-                    </div>
+                    <div class="workflow-step"><div class="step-content"><h4>Observe</h4><p>Draw noisy synthetic observations from a run treated as the truth</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step">
-                        <div class="step-number">3</div>
-                        <div class="step-content">
-                            <h4>Data Assimilation</h4>
-                            <p>Ensemble Kalman Filter combines model & data</p>
-                        </div>
-                    </div>
+                    <div class="workflow-step"><div class="step-content"><h4>Update</h4><p>Weight or shift the ensemble towards what was observed</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step">
-                        <div class="step-number">4</div>
-                        <div class="step-content">
-                            <h4>Posterior Analysis</h4>
-                            <p>Improved predictions with quantified uncertainty</p>
-                        </div>
-                    </div>
+                    <div class="workflow-step"><div class="step-content"><h4>Score</h4><p>Compare with the known truth, including the stated uncertainty</p></div></div>
+                </div>
+                <p>These are called twin experiments. Because the truth is known, the value of every observation can be measured. The model is the CryoGrid community model. The updates use two methods: the particle batch smoother, which reweights the ensemble members, and the ensemble smoother, which shifts them.</p>
+            </section>
+            <section class="project-section">
+                <h2>What I found</h2>
+                <div class="component-grid findings">
+                    <div class="component-card"><h4>Two views beat one</h4><p>Using albedo and snow depth together improved simulation skill by up to 86% over the prior in some parts of the glacier. <em>(Journal of Glaciology, 2025)</em></p></div>
+                    <div class="component-card"><h4>One good moment</h4><p>A single high-quality observation at the best time gave average improvements of up to 80%. <em>(arXiv, 2026)</em></p></div>
+                    <div class="component-card"><h4>The moment moves</h4><p>The best observing window shifts by up to six weeks between years of early and late melt. <em>(arXiv, 2026)</em></p></div>
+                    <div class="component-card"><h4>More can hurt</h4><p>High on the glacier, extra snow depth observations made results worse, because too few ensemble members still fitted them. <em>(arXiv, 2026)</em></p></div>
                 </div>
             </section>
-
-            <!-- Core Components -->
             <section class="project-section">
-                <h2>Core Components</h2>
-                <div class="component-grid">
-                    <div class="component-card">
-                        <div class="component-icon">EnKF</div>
-                        <h4>Ensemble Kalman Filter</h4>
-                        <p>Optimal state estimation combining model predictions with observations</p>
-                    </div>
-                    <div class="component-card">
-                        <div class="component-icon">OSSE</div>
-                        <h4>Twin Experiments</h4>
-                        <p>Synthetic observations to validate assimilation schemes</p>
-                    </div>
-                    <div class="component-card">
-                        <div class="component-icon">UQ</div>
-                        <h4>Uncertainty Quantification</h4>
-                        <p>Rigorous estimation through ensemble spread analysis</p>
-                    </div>
-                    <div class="component-card">
-                        <div class="component-icon">LE</div>
-                        <h4>Large Ensemble</h4>
-                        <p>Robust statistical inference with computational resources</p>
-                    </div>
-                </div>
+                <h2>What it does not show yet</h2>
+                <p>All of this uses synthetic observations on one glacier. The percentages describe those experiments and are not a forecast for other glaciers. Testing with real observations is a necessary next step.</p>
             </section>
-
-            <!-- Data Integration -->
             <section class="project-section">
-                <h2>Data Integration</h2>
-                <div class="data-flow">
-                    <div class="data-sources">
-                        <div class="data-item">
-                            <span class="data-icon">🛰</span>
-                            <span>Satellite Remote Sensing</span>
-                        </div>
-                        <div class="data-item">
-                            <span class="data-icon">📍</span>
-                            <span>In-situ Field Measurements</span>
-                        </div>
-                        <div class="data-item">
-                            <span class="data-icon">🌡</span>
-                            <span>Climate Reanalysis Data</span>
-                        </div>
-                    </div>
-                    <div class="data-arrow">⟶</div>
-                    <div class="data-center">
-                        <strong>Bayesian<br>Data Assimilation</strong>
-                    </div>
-                    <div class="data-arrow">⟶</div>
-                    <div class="data-output">
-                        <div class="data-item">
-                            <span class="data-icon">📊</span>
-                            <span>Mass Balance Predictions</span>
-                        </div>
-                        <div class="data-item">
-                            <span class="data-icon">📈</span>
-                            <span>Uncertainty Estimates</span>
-                        </div>
-                    </div>
+                <h2>Papers</h2>
+                <div class="pub-box">
+                    <h4>Quantity, quality, and timing: Guiding glacier data assimilation strategies in the high Arctic</h4>
+                    <p><strong>Cao W</strong>, Aalstad K, Schmidt LS, Schuler TV. arXiv preprint, 2026. <a class="inline-link" href="https://arxiv.org/abs/2609.08767">Read on arXiv</a></p>
                 </div>
-            </section>
-
-            <!-- Publication -->
-            <section class="project-section">
-                <h2>Publication</h2>
                 <div class="pub-box">
                     <h4>Bayesian data assimilation on an Arctic glacier: learning from large ensemble twin experiments</h4>
-                    <p><strong>Cao W</strong>, Aalstad K, Schmidt LS, Westermann S, Schuler TV · <em>Journal of Glaciology</em>, 2025</p>
-                    <a href="https://doi.org/10.1017/jog.2025.10101" class="cta-button" target="_blank">Read Full Article</a>
+                    <p><strong>Cao W</strong>, Aalstad K, Schmidt LS, Westermann S, Schuler TV. Journal of Glaciology 71, e121, 2025. <a class="inline-link" href="https://doi.org/10.1017/jog.2025.10101">Read the article</a></p>
                 </div>
             </section>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2025 Wenxue Cao. All rights reserved.</p>
+        <p><a href="index.html#work">More work</a> &nbsp; <a href="index.html#contact">Contact</a></p>
+        <p>&copy; 2026 Wenxue Cao</p>
     </footer>
 </body>
 </html>

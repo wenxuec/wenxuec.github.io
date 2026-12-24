@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Assimilation at the Edge of Orbit - Wenxue Cao</title>
+    <meta name="description" content="A concept study on updating models with satellite observations on board, before the data reaches the ground.">
+    <link rel="canonical" href="https://wenxuec.github.io/project-onorbit-da.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Data Assimilation at the Edge of Orbit">
+    <meta property="og:description" content="A concept study on updating models with satellite observations on board, before the data reaches the ground.">
+    <meta property="og:url" content="https://wenxuec.github.io/project-onorbit-da.html">
+    <meta property="og:image" content="https://wenxuec.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="taiji.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
     <script>
@@ -15,16 +27,16 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         /* Page-scoped styles — self-contained, do not affect other pages */
-        .da-lead { font-size: 1.05rem; color: #334155; }
+        .da-lead { font-size: 1.05rem; color: #1d2932; }
         .da-callout {
-            background: #f0f9ff;
-            border-left: 4px solid #0369a1;
+            background: #f2f6f6;
+            border-left: 4px solid #23637f;
             border-radius: 8px;
             padding: 1.1rem 1.3rem;
             margin: 1.25rem 0;
-            color: #0c4a6e;
+            color: #10181f;
         }
-        .da-callout strong { color: #0c4a6e; }
+        .da-callout strong { color: #10181f; }
         .da-tier-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -32,7 +44,7 @@
         }
         .da-tier {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d3dddf;
             border-radius: 12px;
             padding: 1.5rem;
             transition: transform 0.3s, box-shadow 0.3s;
@@ -40,7 +52,7 @@
         .da-tier:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         .da-tier .da-badge {
             display: inline-block;
-            background: linear-gradient(135deg, #0369a1, #38bdf8);
+            background: linear-gradient(135deg, #23637f, #23637f);
             color: white;
             font-size: 0.7rem;
             font-weight: 700;
@@ -50,10 +62,10 @@
             border-radius: 999px;
             margin-bottom: 0.75rem;
         }
-        .da-tier h4 { color: #0c4a6e; font-size: 1.05rem; margin-bottom: 0.5rem; }
-        .da-tier p { color: #475569; font-size: 0.92rem; margin: 0 0 0.6rem; }
+        .da-tier h4 { color: #10181f; font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .da-tier p { color: #34424c; font-size: 0.92rem; margin: 0 0 0.6rem; }
         .da-tier ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
-        .da-tier li { color: #475569; font-size: 0.88rem; margin-bottom: 0.35rem; }
+        .da-tier li { color: #34424c; font-size: 0.88rem; margin-bottom: 0.35rem; }
         .da-table-wrap { overflow-x: auto; }
         table.da-compare {
             width: 100%;
@@ -64,11 +76,11 @@
         table.da-compare th, table.da-compare td {
             text-align: left;
             padding: 0.7rem 0.85rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
             vertical-align: top;
         }
         table.da-compare thead th {
-            background: #0c4a6e;
+            background: #10181f;
             color: white;
             font-weight: 600;
             border-bottom: none;
@@ -76,35 +88,35 @@
         table.da-compare thead th:first-child { border-top-left-radius: 8px; }
         table.da-compare thead th:last-child { border-top-right-radius: 8px; }
         table.da-compare tbody th {
-            color: #0c4a6e;
+            color: #10181f;
             font-weight: 600;
-            background: #f8fafc;
+            background: #f2f6f6;
             white-space: nowrap;
         }
-        table.da-compare tbody tr:hover td { background: #f0f9ff; }
+        table.da-compare tbody tr:hover td { background: #f2f6f6; }
         .da-tag-row { margin-top: 0.5rem; }
     </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Wenxue Cao</a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#research">Research</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#publications">Publications</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+    <nav class="top" aria-label="Main">
+        <div class="wrap">
+            <a class="name" href="index.html"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
+            <ul><li><a href="index.html#path">Path</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
         </div>
     </nav>
 
     <div class="project-page">
         <div class="project-header">
-            <a href="index.html#projects" class="back-link">← Back to Projects</a>
+            <a href="index.html#work" class="back-link">← Back to work</a>
             <h1>Data Assimilation at the Edge of Orbit</h1>
             <p class="project-subtitle">Making real-time model updating transferable across geoscience and remote sensing — through commercial tasking and on-board edge computing</p>
         </div>
+        <dl class="update">
+            <div><dt>Prior <span>P(<i>A</i>)</span></dt><dd>Data assimilation runs on the ground, hours to days after a satellite has seen the event.</dd></div>
+            <div><dt>Evidence <span><i>B</i></span></dt><dd>Satellites can now be tasked on demand, and some already process images on board.</dd></div>
+            <div><dt>Posterior <span>P(<i>A</i>|<i>B</i>)</span></dt><dd>Processing observations on board is feasible today. Updating the model there is the step still missing.</dd></div>
+        </dl>
+
 
         <div class="project-content">
 
@@ -124,31 +136,26 @@
                 <p>DA is not a one-shot calculation — it is a loop. Its value compounds when the loop closes quickly and, crucially, when the final <em>action</em> can include re-pointing the sensor that feeds the next cycle.</p>
                 <div class="value-chain">
                     <div class="chain-step">
-                        <div class="chain-icon">🛰️</div>
                         <h4>Observe</h4>
                         <p>Sensor captures a scene (optical, SAR, thermal, hyperspectral)</p>
                     </div>
                     <div class="chain-arrow">→</div>
                     <div class="chain-step">
-                        <div class="chain-icon">⚙️</div>
                         <h4>Extract</h4>
                         <p>Turn raw pixels into the observable the model needs</p>
                     </div>
                     <div class="chain-arrow">→</div>
                     <div class="chain-step">
-                        <div class="chain-icon">🔀</div>
                         <h4>Assimilate</h4>
                         <p>Fuse model prior with the observation → corrected state + uncertainty</p>
                     </div>
                     <div class="chain-arrow">→</div>
                     <div class="chain-step">
-                        <div class="chain-icon">📈</div>
                         <h4>Forecast</h4>
                         <p>Propagate the updated state forward in time</p>
                     </div>
                     <div class="chain-arrow">→</div>
                     <div class="chain-step">
-                        <div class="chain-icon">🎯</div>
                         <h4>Act &amp; Retask</h4>
                         <p>Trigger a decision — and re-point or re-orbit the sensor for the next pass</p>
                     </div>
@@ -324,42 +331,34 @@
                 <p>The same loop, re-pointed at different problems. Each case pairs a concrete observable with the model it would update and the tier that fits best.</p>
                 <div class="component-grid">
                     <div class="component-card">
-                        <div class="component-icon">❄️</div>
                         <h4>Cryosphere &amp; snow</h4>
                         <p>On-board snow-covered-area or albedo retrieval updates a mass-balance / melt model — my home domain, and the natural first testbed.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🌊</div>
                         <h4>Flood forecasting</h4>
                         <p>SAR-derived water extent assimilated into a hydrodynamic model; Tier 2 lets the satellite re-point to a breaking flood front in real time.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🔥</div>
                         <h4>Wildfire spread</h4>
                         <p>Thermal hotspot detection updates a fire-spread model; autonomous retasking tracks an active front between passes.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">💨</div>
                         <h4>Methane &amp; GHG plumes</h4>
                         <p>On-board plume detection and quantification updates an emission/transport model — flagging leaks in minutes, not weeks.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🌱</div>
                         <h4>Agriculture &amp; soil moisture</h4>
                         <p>Vegetation and moisture indices assimilated into crop / land-surface models for yield and drought forecasting.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🌋</div>
                         <h4>Volcanic ash &amp; aviation</h4>
                         <p>Eruption and ash detection updates a dispersion model to re-route aircraft — the exact scenario EO-1's autonomy first proved.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🦠</div>
                         <h4>Water quality &amp; algal blooms</h4>
                         <p>Ocean-colour retrievals assimilated into biogeochemical models to nowcast harmful blooms for fisheries and drinking water.</p>
                     </div>
                     <div class="component-card">
-                        <div class="component-icon">🌫️</div>
                         <h4>Air quality</h4>
                         <p>Aerosol / trace-gas columns update chemical-transport models for rapid pollution nowcasts over cities.</p>
                     </div>
@@ -413,7 +412,8 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Wenxue Cao. All rights reserved.</p>
+        <p><a href="index.html#work">More work</a> &nbsp; <a href="index.html#contact">Contact</a></p>
+        <p>&copy; 2026 Wenxue Cao</p>
     </footer>
 </body>
 </html>

@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LLM as a Judge for AI Agent Evaluation - Wenxue Cao</title>
+    <meta name="description" content="An open-source Claude Code skill for evaluating AI agents with a language model as judge.">
+    <link rel="canonical" href="https://wenxuec.github.io/project-llm-judge.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM as a Judge for AI Agent Evaluation">
+    <meta property="og:description" content="An open-source Claude Code skill for evaluating AI agents with a language model as judge.">
+    <meta property="og:url" content="https://wenxuec.github.io/project-llm-judge.html">
+    <meta property="og:image" content="https://wenxuec.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="taiji.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
     <script>
@@ -27,9 +39,9 @@
         .article-body h2 {
             margin-top: 2.5rem;
             margin-bottom: 1rem;
-            color: #0c4a6e;
+            color: #10181f;
             font-size: 1.4rem;
-            border-bottom: 2px solid #e0f2fe;
+            border-bottom: 2px solid #e4eced;
             padding-bottom: 0.4rem;
         }
         .article-body h3 {
@@ -42,11 +54,11 @@
             display: flex;
             gap: 1.5rem;
             flex-wrap: wrap;
-            color: #64748b;
+            color: #53626c;
             font-size: 0.9rem;
             margin-bottom: 2rem;
             padding-bottom: 1.5rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
         }
         .tag-row {
             display: flex;
@@ -55,15 +67,15 @@
             margin-bottom: 2rem;
         }
         .tag {
-            background: #e0f2fe;
-            color: #0369a1;
+            background: #e4eced;
+            color: #23637f;
             padding: 0.2rem 0.7rem;
             border-radius: 20px;
             font-size: 0.8rem;
             font-weight: 500;
         }
         .concept-box {
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            background: linear-gradient(135deg, #f2f6f6 0%, #e4eced 100%);
             border-left: 4px solid #0ea5e9;
             border-radius: 0 8px 8px 0;
             padding: 1.2rem 1.5rem;
@@ -71,7 +83,7 @@
         }
         .concept-box strong {
             display: block;
-            color: #0c4a6e;
+            color: #10181f;
             margin-bottom: 0.4rem;
             font-size: 0.88rem;
             text-transform: uppercase;
@@ -86,14 +98,14 @@
         }
         .phase-card {
             background: white;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #d3dddf;
             border-radius: 10px;
             padding: 1rem 1.2rem;
             box-shadow: 0 1px 4px rgba(0,0,0,0.04);
         }
         .phase-card h4 {
             margin: 0 0 0.4rem 0;
-            color: #0c4a6e;
+            color: #10181f;
             font-size: 0.95rem;
         }
         .phase-card .phase-num {
@@ -114,18 +126,18 @@
             font-size: 0.92rem;
         }
         .design-table th {
-            background: #0c4a6e;
+            background: #10181f;
             color: white;
             padding: 0.6rem 1rem;
             text-align: left;
         }
         .design-table td {
             padding: 0.55rem 1rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #d3dddf;
             vertical-align: top;
         }
-        .design-table tr:nth-child(even) { background: #f8fafc; }
-        .design-table td:first-child { font-weight: 600; color: #0c4a6e; white-space: nowrap; }
+        .design-table tr:nth-child(even) { background: #f2f6f6; }
+        .design-table td:first-child { font-weight: 600; color: #10181f; white-space: nowrap; }
         .flow-row {
             display: flex;
             align-items: center;
@@ -134,7 +146,7 @@
             flex-wrap: wrap;
             margin: 2rem 0;
             padding: 1.5rem;
-            background: #f8fafc;
+            background: #f2f6f6;
             border-radius: 12px;
         }
         .flow-node {
@@ -150,10 +162,10 @@
         .flow-node.judge { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
         .flow-node.attr { background: #fde2e1; color: #b91c1c; border: 2px solid #fca5a5; }
         .flow-node.out { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
-        .flow-arrow { color: #94a3b8; font-size: 1.3rem; font-weight: bold; }
+        .flow-arrow { color: #53626c; font-size: 1.3rem; font-weight: bold; }
         .github-box {
             background: #0f172a;
-            color: #e2e8f0;
+            color: #d3dddf;
             border-radius: 10px;
             padding: 1.3rem 1.6rem;
             margin: 2rem 0;
@@ -163,16 +175,16 @@
             gap: 1rem;
             flex-wrap: wrap;
         }
-        .github-box strong { color: #38bdf8; }
+        .github-box strong { color: #23637f; }
         .github-box a {
-            background: #38bdf8;
+            background: #23637f;
             color: #0f172a;
             padding: 0.5rem 1rem;
             border-radius: 6px;
             font-weight: 600;
             text-decoration: none;
         }
-        .github-box a:hover { background: #7dd3fc; }
+        .github-box a:hover { background: #9fc3d1; }
         .limit-list {
             background: #fff7ed;
             border-left: 4px solid #f59e0b;
@@ -199,33 +211,33 @@
     </style>
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Wenxue Cao</a>
-            <ul class="nav-links">
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#research">Research</a></li>
-                <li><a href="index.html#projects">Projects</a></li>
-                <li><a href="index.html#publications">Publications</a></li>
-                <li><a href="index.html#contact">Contact</a></li>
-            </ul>
+    <nav class="top" aria-label="Main">
+        <div class="wrap">
+            <a class="name" href="index.html"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
+            <ul><li><a href="index.html#path">Path</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
         </div>
     </nav>
 
     <div class="project-page">
         <div class="project-header">
-            <a href="index.html#projects" class="back-link">← Back to Projects</a>
+            <a href="index.html#work" class="back-link">← Back to work</a>
             <h1>LLM as a Judge for AI Agent Evaluation</h1>
             <p class="project-subtitle">A reusable Claude Code skill for evaluating agentic AI systems — rubric design, bias-aware judge prompts, step attribution, and automatic re-evaluation</p>
         </div>
+        <dl class="update">
+            <div><dt>Prior <span>P(<i>A</i>)</span></dt><dd>A language model can judge another model's work at a scale people cannot.</dd></div>
+            <div><dt>Evidence <span><i>B</i></span></dt><dd>Judges are biased by answer order, by length and by their own model family.</dd></div>
+            <div><dt>Posterior <span>P(<i>A</i>|<i>B</i>)</span></dt><dd>Trust a judge only after calibrating it against human labels, and trace which step decided the outcome.</dd></div>
+        </dl>
+
 
         <div class="project-content">
             <div class="article-body">
 
                 <div class="article-meta">
-                    <span>📅 April 2026 · Updated August 2026</span>
-                    <span>✍️ Wenxue Cao</span>
-                    <span>🏷️ AI Evaluation · LLM-as-Judge · Agentic Systems</span>
+                    <span>April 2026 · Updated August 2026</span>
+                    <span>Wenxue Cao</span>
+                    <span>AI Evaluation · LLM-as-Judge · Agentic Systems</span>
                 </div>
 
                 <div class="tag-row">
@@ -383,7 +395,8 @@
     </div>
 
     <footer>
-        <p>&copy; 2026 Wenxue Cao. All rights reserved.</p>
+        <p><a href="index.html#work">More work</a> &nbsp; <a href="index.html#contact">Contact</a></p>
+        <p>&copy; 2026 Wenxue Cao</p>
     </footer>
 </body>
 </html>
