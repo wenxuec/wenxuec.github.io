@@ -27,16 +27,16 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         /* Page-scoped styles — self-contained, do not affect other pages */
-        .da-lead { font-size: 1.05rem; color: #1d2932; }
+        .da-lead { font-size: 1.05rem; color: #3a312a; }
         .da-callout {
-            background: #f2f6f6;
-            border-left: 4px solid #23637f;
+            background: #fff4e3;
+            border-left: 4px solid #1f6680;
             border-radius: 8px;
             padding: 1.1rem 1.3rem;
             margin: 1.25rem 0;
-            color: #10181f;
+            color: #2c2520;
         }
-        .da-callout strong { color: #10181f; }
+        .da-callout strong { color: #2c2520; }
         .da-tier-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -44,7 +44,7 @@
         }
         .da-tier {
             background: white;
-            border: 1px solid #d3dddf;
+            border: 1px solid #eddfcb;
             border-radius: 12px;
             padding: 1.5rem;
             transition: transform 0.3s, box-shadow 0.3s;
@@ -52,7 +52,7 @@
         .da-tier:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         .da-tier .da-badge {
             display: inline-block;
-            background: linear-gradient(135deg, #23637f, #23637f);
+            background: linear-gradient(135deg, #1f6680, #1f6680);
             color: white;
             font-size: 0.7rem;
             font-weight: 700;
@@ -62,10 +62,10 @@
             border-radius: 999px;
             margin-bottom: 0.75rem;
         }
-        .da-tier h4 { color: #10181f; font-size: 1.05rem; margin-bottom: 0.5rem; }
-        .da-tier p { color: #34424c; font-size: 0.92rem; margin: 0 0 0.6rem; }
+        .da-tier h4 { color: #2c2520; font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .da-tier p { color: #4a3f37; font-size: 0.92rem; margin: 0 0 0.6rem; }
         .da-tier ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
-        .da-tier li { color: #34424c; font-size: 0.88rem; margin-bottom: 0.35rem; }
+        .da-tier li { color: #4a3f37; font-size: 0.88rem; margin-bottom: 0.35rem; }
         .da-table-wrap { overflow-x: auto; }
         table.da-compare {
             width: 100%;
@@ -76,24 +76,24 @@
         table.da-compare th, table.da-compare td {
             text-align: left;
             padding: 0.7rem 0.85rem;
-            border-bottom: 1px solid #d3dddf;
+            border-bottom: 1px solid #eddfcb;
             vertical-align: top;
         }
         table.da-compare thead th {
-            background: #10181f;
-            color: white;
+            background: #fff4e3;
+            color: #2c2520;
             font-weight: 600;
             border-bottom: none;
         }
         table.da-compare thead th:first-child { border-top-left-radius: 8px; }
         table.da-compare thead th:last-child { border-top-right-radius: 8px; }
         table.da-compare tbody th {
-            color: #10181f;
+            color: #2c2520;
             font-weight: 600;
-            background: #f2f6f6;
+            background: #fff4e3;
             white-space: nowrap;
         }
-        table.da-compare tbody tr:hover td { background: #f2f6f6; }
+        table.da-compare tbody tr:hover td { background: #fff4e3; }
         .da-tag-row { margin-top: 0.5rem; }
     </style>
 </head>
@@ -101,13 +101,13 @@
     <nav class="top" aria-label="Main">
         <div class="wrap">
             <a class="name" href="index.html"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
-            <ul><li><a href="index.html#path">Path</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+            <ul><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="index.html#publications">Papers</a></li><li><a href="index.html#contact">Contact</a></li></ul>
         </div>
     </nav>
 
     <div class="project-page">
         <div class="project-header">
-            <a href="index.html#work" class="back-link">← Back to work</a>
+            <a href="index.html#projects" class="back-link">← Back to projects</a>
             <h1>Data Assimilation at the Edge of Orbit</h1>
             <p class="project-subtitle">Making real-time model updating transferable across geoscience and remote sensing — through commercial tasking and on-board edge computing</p>
         </div>
@@ -412,7 +412,7 @@
     </div>
 
     <footer>
-        <p><a href="index.html#work">More work</a> &nbsp; <a href="index.html#contact">Contact</a></p>
+        <p><a href="index.html#projects">More projects</a> &nbsp; <a href="index.html#contact">Contact</a></p>
         <p>&copy; 2026 Wenxue Cao</p>
     </footer>
 </body>

@@ -34,146 +34,109 @@ gtag('config', 'G-0SMKQGJEXE');
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="name" href="#" aria-label="Wenxue Cao, top of page"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
-    <ul><li><a href="#path">Path</a></li><li><a href="#work">Work</a></li><li><a href="#publications">Papers</a></li><li><a href="#contact">Contact</a></li></ul>
+    <ul><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Papers</a></li><li><a href="#contact">Contact</a></li></ul>
   </div>
 </nav>
 
 <main id="content">
-<header class="hero">
-  <svg class="wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#10181f" d="M0 0H50C71 10 71 41 50 50C29 59 29 90 50 100H0Z"/></svg>
-  <svg class="tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#10181f" d="M0 0H100V48C90 38 60 38 50 48C40 58 10 58 0 48Z"/></svg>
-  <span class="dot a"></span><span class="dot b"></span>
-  <div class="who wrap">
-    <h1>Wenxue Cao</h1>
-    <p class="say">I combine what models predict with what instruments see, and work out how much to trust each.</p>
-    <p class="role">Researcher at the University of Oslo, with a Ph.D. in Computational Science and Geosciences. Bayesian inference and data assimilation for Arctic glaciers.</p>
-  </div>
-  <div class="bayes">
-    <div class="eq" role="group" aria-label="Bayes' rule: P of A given B equals P of B given A times P of A, divided by P of B">
-      <button data-t="posterior" aria-pressed="true">P(<i>A</i>|<i>B</i>)</button><span>=</span>
-      <span class="frac"><span><button data-t="likelihood" aria-pressed="false">P(<i>B</i>|<i>A</i>)</button><button data-t="prior" aria-pressed="false">P(<i>A</i>)</button></span><button data-t="evidence" aria-pressed="false">P(<i>B</i>)</button></span>
+<header class="hero" id="about">
+  <div class="wrap">
+    <div>
+      <h1>Wenxue Cao</h1>
+      <p class="role">Researcher in Bayesian data assimilation, University of Oslo</p>
+      <p class="sum">I combine what models predict with what instruments see, and work out how much to trust each. I hold a Ph.D. in Computational Science and Geosciences, where I studied how to observe Arctic glaciers so that every measurement counts. I now carry the same reasoning into satellite data and AI systems.</p>
+      <div class="go"><a class="btn" href="#experience">See my experience</a><a href="#publications">Read my papers</a><a href="#contact">Contact me</a></div>
     </div>
-    <p class="eqsay" aria-live="polite"><b>Posterior.</b> What to believe once the evidence is in.</p>
-    <div class="go"><a class="btn" href="#path">Follow my path</a><a href="#work">See my work</a></div>
+    <div class="bayes">
+      <div class="eq" role="group" aria-label="Bayes' rule: P of A given B equals P of B given A times P of A, divided by P of B">
+        <button data-t="posterior" aria-pressed="true">P(<i>A</i>|<i>B</i>)</button><span>=</span>
+        <span class="frac"><span><button data-t="likelihood" aria-pressed="false">P(<i>B</i>|<i>A</i>)</button><button data-t="prior" aria-pressed="false">P(<i>A</i>)</button></span><button data-t="evidence" aria-pressed="false">P(<i>B</i>)</button></span>
+      </div>
+      <p class="eqsay" aria-live="polite"><b>Posterior.</b> What to believe once the evidence is in.</p>
+      <a class="try" href="#idea">Try it with numbers</a>
+    </div>
   </div>
 </header>
 
-<section class="band" id="idea" aria-labelledby="idea-h">
-  <div class="wrap lab">
-    <div>
-      <h2 id="idea-h">Change the evidence, and the belief moves</h2>
-      <p class="lead">How deep is the snow? A model has a guess. A probe has a reading. Neither is certain, so weigh them.</p>
-      <div class="ctl">
-        <label for="obs">Probe reading <output id="obsv" for="obs">2.0 m</output><input id="obs" type="range" min="0.4" max="2.6" step="0.1" value="2"></label>
-        <label for="noise">Uncertainty of the probe <output id="noisev" for="noise">± 0.30 m</output><input id="noise" type="range" min="0.1" max="0.8" step="0.05" value="0.3"></label>
-      </div>
-      <p class="result" aria-live="polite"></p>
-      <p class="note">Invented numbers, real arithmetic: a normal prior of 1.2 ± 0.4 m updated by one measurement.</p>
-    </div>
-    <svg id="plot" viewBox="0 0 720 400" role="img" aria-label="Three curves: the prior, the evidence and the posterior between them"></svg>
-  </div>
-</section>
-
-<span id="about"></span><span id="experience"></span><span id="research"></span><section class="band path" id="path" aria-labelledby="path-h">
+<section class="band" id="experience" aria-labelledby="exp-h">
+  <span id="path"></span><span id="research"></span>
   <div class="wrap">
-    <h2 id="path-h">Eight chapters, each one the prior for the next</h2>
-    <p class="lead">Light and dark, prior and evidence: neither half is complete alone. Around them stand the eight trigrams, and opposite chapters balance each other. Choose one, or walk through them in order.</p>
-    <div class="ring">
-      <div class="wheel"></div>
+    <h2 id="exp-h">Experience</h2>
+    <p class="lead">Newest first. Each step became the starting belief for the next.</p>
+    <div class="exp">
+      <nav class="side" aria-label="Experience index"></nav>
       <div>
-      <div class="hold">
-        <article class="ch" id="earth" data-name="Mapping" data-years="2010–2014">
-          <p class="el">Earth, where it began</p>
-          <h3>Learning to map the world</h3>
-          <p class="at">B.Sc. in Geographic Information Systems, Sun Yat-sen University, Guangzhou, China</p>
-          <p>Turning places into data that can be measured, layered and questioned.</p>
-          <p class="fwd"><b>Carried forward:</b> thinking in space.</p>
+        <article class="job big" id="heaven" data-name="Researcher">
+          <time>2026 to present</time>
+          <h3>Researcher</h3>
+          <p class="at">Department of Geosciences, University of Oslo, Norway</p>
+          <p>Continuing my work on Bayesian data assimilation and glacier mass balance, and open to problems elsewhere that need models and observations brought together.</p>
         </article>
-        <article class="ch" id="fire" data-name="Building" data-years="2014–2017">
-          <p class="el">Fire, industry</p>
-          <h3>Plans meet a construction site</h3>
-          <p class="at">Evergrande Group, China. Project Engineer 2014–2016, Project Manager 2016–2017</p>
-          <p>As an engineer: calculating quantities from drawings, negotiating payment terms with contractors and checking the site against the blueprint. As a manager: planning the construction workflow and proposing budgets to manage project risk.</p>
-          <p class="fwd"><b>Carried forward:</b> decisions, budgets and risk when the information is incomplete.</p>
+        <article class="job big" id="mountain" data-name="Ph.D.">
+          <time>2021–2026</time>
+          <h3>Ph.D. in Computational Science and Geosciences</h3>
+          <p class="at">University of Oslo, Norway. Marie Curie doctoral fellowship</p>
+          <p>Measurements in the high Arctic are scarce and costly. I ran large ensembles of a physics-based model of Kongsvegen glacier, Svalbard, to test which observations improve it: how many, how good and when.</p>
+          <dl class="facts">
+            <div><dt>Up to 80%</dt><dd>average improvement in the accuracy score of simulated mass balance from one well-timed, high-quality observation</dd></div>
+            <div><dt>6 weeks</dt><dd>is how far the best moment to observe can shift between years of early and late melt</dd></div>
+            <div><dt>1,000</dt><dd>simulations in each ensemble, so that uncertainty is measured and not assumed</dd></div>
+          </dl>
+          <p>These results come from synthetic experiments (<a href="https://arxiv.org/abs/2609.08767">arXiv, 2026</a>). <a href="project-bayesian.html">Read about the research</a></p>
         </article>
-        <article class="ch" id="water" data-name="Sea ice" data-years="2017–2020">
-          <p class="el">Water, the ice edge</p>
-          <h3>From cities to the Barents Sea</h3>
-          <p class="at">M.Sc. in Global Change Geography, Humboldt University of Berlin, Germany</p>
-          <p>Thesis on how climate variability affects the extent of sea ice in the Barents Sea, supervised by Christoph Schneider.</p>
-          <p class="fwd"><b>Carried forward:</b> climate data, and the Arctic.</p>
+        <article class="job" id="thunder" data-name="AI systems">
+          <time>2026</time>
+          <h3>Independent projects on AI systems</h3>
+          <p>How far can you trust an AI system, and what evidence would change your mind? I built <a href="project-llm-judge.html">an open-source tool for judging AI agents</a> and wrote about <a href="project-llm-memory.html">how language models can keep their own memory</a>.</p>
         </article>
-        <article class="ch" id="wind" data-name="Fieldwork" data-years="2018–2023">
-          <p class="el">Wind, out in the open</p>
-          <h3>Where the measurements come from</h3>
-          <p class="at">Four field campaigns and courses, from the Arctic to the Andes</p>
+        <article class="job" id="lake" data-name="Representation">
+          <time>2021–2024</time>
+          <h3>Trade union and PhD representative</h3>
+          <p class="at">Naturviterne, and the PhD committee at the University of Oslo</p>
+          <p>A link between members and management on employment rights and working conditions, and a point of contact for doctoral candidates.</p>
+          <p class="got">What it taught me: hear both sides before weighing them.</p>
+        </article>
+        <article class="job" id="wind" data-name="Fieldwork">
+          <time>2018–2023</time>
+          <h3>Fieldwork and training</h3>
           <ul>
             <li>Svalbard, Ny-Ålesund: ice dynamics and conditions beneath the ice, 2022</li>
             <li>Iceland: glacier field expedition, 2022</li>
-            <li>Chile, La Serena: cryosphere monitoring and water resources, 2022</li>
-            <li>Italy, Martello: climatology and hydrology, 2018</li>
+            <li>Chile, La Serena: summer school on cryosphere monitoring and water resources, 2022</li>
+            <li>Italy, Martello: field observation in climatology and hydrology, 2018</li>
+            <li>Courses: ice sheets and glaciers (Karthaus, 2022), machine learning in glaciology (Finse, 2022), data assimilation (Cluj, 2023)</li>
           </ul>
-          <p>Also trained at the Karthaus summer school on ice sheets and glaciers (2022), a workshop on machine learning in glaciology at Finse (2022) and a data assimilation summer school in Cluj (2023).</p>
-          <p class="fwd"><b>Carried forward:</b> what it takes to get one good measurement.</p>
+          <p class="got">What it taught me: what it takes to get one good measurement.</p>
         </article>
-        <article class="ch" id="mountain" data-name="Glaciers" data-years="2021–2026">
-          <p class="el">Mountain, depth</p>
-          <h3>A Ph.D. on one Arctic glacier</h3>
-          <p class="at">Ph.D. in Computational Science and Geosciences, University of Oslo. Marie Curie doctoral fellowship</p>
-          <p>How should we observe a glacier to learn the most about its mass and energy balance? I ran large ensembles of a physics-based model of Kongsvegen, Svalbard, and tested which observations improve it, how many, how good and when.</p>
-          <p><a href="project-bayesian.html">Read about the research</a> or <a href="#publications">see the papers</a>.</p>
-          <p class="fwd"><b>Carried forward:</b> never a number without its uncertainty.</p>
+        <article class="job" id="water" data-name="M.Sc.">
+          <time>2017–2020</time>
+          <h3>M.Sc. in Global Change Geography</h3>
+          <p class="at">Humboldt University of Berlin, Germany</p>
+          <p>Thesis on how climate variability affects the extent of sea ice in the Barents Sea.</p>
         </article>
-        <article class="ch" id="lake" data-name="People" data-years="2021–2024">
-          <p class="el">Lake, dialogue</p>
-          <h3>Speaking for colleagues</h3>
-          <p class="at">Trade union representative, Naturviterne. PhD committee representative, University of Oslo</p>
-          <p>A link between members and management on employment rights and working conditions, and a point of contact for doctoral candidates.</p>
-          <p class="fwd"><b>Carried forward:</b> hearing both sides before weighing them.</p>
+        <article class="job" id="fire" data-name="Industry">
+          <time>2014–2017</time>
+          <h3>Project Engineer, then Project Manager</h3>
+          <p class="at">Evergrande Group, China</p>
+          <p>Calculated quantities from drawings, negotiated payment terms with contractors and checked sites against the blueprint. From 2016, planned construction workflow and project budgets.</p>
+          <p class="got">What it taught me: decide well when the information is incomplete.</p>
         </article>
-        <article class="ch" id="thunder" data-name="AI systems" data-years="2026">
-          <p class="el">Thunder, new energy</p>
-          <h3>The same question, asked of machines</h3>
-          <p class="at">Independent projects</p>
-          <p>How far can you trust an AI system, and what evidence would change your mind?</p>
-          <ul>
-            <li><a href="project-llm-judge.html">A tool for judging AI agents</a></li>
-            <li><a href="project-llm-memory.html">How language models can write their own memory</a></li>
-            <li><a href="project-onorbit-da.html">Updating models on board a satellite</a></li>
-          </ul>
-          <p class="fwd"><b>Carried forward:</b> testing AI as carefully as any other model.</p>
+        <article class="job" id="earth" data-name="B.Sc.">
+          <time>2010–2014</time>
+          <h3>B.Sc. in Geographic Information Systems</h3>
+          <p class="at">Sun Yat-sen University, Guangzhou, China</p>
         </article>
-        <article class="ch" id="heaven" data-name="Now" data-years="2026–">
-          <p class="el">Heaven, what is open</p>
-          <h3>Today's posterior, tomorrow's prior</h3>
-          <p class="at">Researcher, Department of Geosciences, University of Oslo</p>
-          <p>Continuing the work on Bayesian data assimilation and glacier mass balance, and open to problems elsewhere that need models and observations brought together.</p>
-          <p class="fwd"><b>Next evidence:</b> <a href="#contact">perhaps a conversation with you</a>.</p>
-        </article>
-      </div>
-      <div class="step" hidden><button id="prev">Earlier</button><button id="next">Later</button><button id="opp" class="opp"></button></div>
       </div>
     </div>
   </div>
 </section>
 
-<span id="projects"></span><section class="band" id="work" aria-labelledby="work-h">
+<section class="band" id="projects" aria-labelledby="work-h" style="padding-top:0">
+  <span id="work"></span>
   <div class="wrap">
-    <h2 id="work-h">Work</h2>
-    <div class="main">
-      <div>
-        <h3>When, how often and how well should we observe a glacier?</h3>
-        <p>Measurements in the high Arctic are scarce and costly. In controlled experiments where the true answer is known, I test how much each observation of snow depth, albedo or surface temperature improves a glacier simulation.</p>
-        <p>Timing matters. One good measurement at the right moment can do much of the work, and that moment shifts by up to six weeks between years of early and late melt.</p>
-        <a class="btn" href="project-bayesian.html">Read about the research</a>
-      </div>
-      <dl class="facts">
-        <div><dt>1,000</dt><dd>simulations in each ensemble, so that uncertainty is measured and not assumed</dd></div>
-        <div><dt>Up to 80%</dt><dd>average improvement in the accuracy score of simulated mass balance, from a single well-timed, high-quality observation (synthetic experiments, <a href="https://arxiv.org/abs/2609.08767">arXiv 2026</a>)</dd></div>
-        <div><dt>12 years</dt><dd>of different weather, to see when that best moment shifts</dd></div>
-      </dl>
-    </div>
+    <h2 id="work-h">Projects</h2>
     <ul class="more">
+      <li><a href="project-bayesian.html"><em>Ph.D. research</em><h3>Bayesian data assimilation on Arctic glaciers</h3><p>Which observations of a glacier are worth making, and when?</p><i aria-hidden="true">→</i></a></li>
       <li><a href="project-onorbit-da.html"><em>Concept study</em><h3>Data assimilation at the edge of orbit</h3><p>Could a satellite update a model on board, before the data reaches the ground?</p><i aria-hidden="true">→</i></a></li>
       <li><a href="project-llm-judge.html"><em>Open-source tool</em><h3>LLM as a judge for AI agents</h3><p>A reusable skill for scoring AI agents, with checks for the judge's own bias.</p><i aria-hidden="true">→</i></a></li>
       <li><a href="project-llm-memory.html"><em>Essay</em><h3>Compiling intelligence</h3><p>Why language models may work better when they write their own memory.</p><i aria-hidden="true">→</i></a></li>
@@ -182,7 +145,7 @@ gtag('config', 'G-0SMKQGJEXE');
   </div>
 </section>
 
-<section class="band pubs" id="publications" aria-labelledby="pub-h">
+<section class="band tint pubs" id="publications" aria-labelledby="pub-h">
   <div class="wrap">
     <h2 id="pub-h">Papers and talks</h2>
     <ol>
@@ -194,32 +157,36 @@ gtag('config', 'G-0SMKQGJEXE');
   </div>
 </section>
 
-<section class="band" id="glance" aria-labelledby="gl-h">
+<section class="band" id="idea" aria-labelledby="idea-h">
+  <div class="wrap lab">
+    <div>
+      <h2 id="idea-h">How I think: change the evidence, and the belief moves</h2>
+      <p class="lead">How deep is the snow? A model has a guess and a probe has a reading. Neither is certain, so weigh them.</p>
+      <div class="ctl">
+        <label for="obs">Probe reading <output id="obsv" for="obs">2.0 m</output><input id="obs" type="range" min="0.4" max="2.6" step="0.1" value="2"></label>
+        <label for="noise">Uncertainty of the probe <output id="noisev" for="noise">± 0.30 m</output><input id="noise" type="range" min="0.1" max="0.8" step="0.05" value="0.3"></label>
+      </div>
+      <p class="result" aria-live="polite"></p>
+      <p class="note">Invented numbers, real arithmetic: a normal prior of 1.2 ± 0.4 m updated by one measurement.</p>
+    </div>
+    <svg id="plot" viewBox="0 0 720 400" role="img" aria-label="Three curves: the prior, the evidence and the posterior between them"></svg>
+  </div>
+</section>
+
+<section class="band" id="glance" aria-labelledby="gl-h" style="padding-top:0">
   <div class="wrap">
-    <h2 id="gl-h">At a glance</h2>
+    <h2 id="gl-h">Skills and funding</h2>
     <div class="glance">
-      <div><h3>Positions</h3><dl>
-        <div><dt>2026–</dt><dd>Researcher, University of Oslo</dd></div>
-        <div><dt>2016–2017</dt><dd>Project Manager, Evergrande Group</dd></div>
-        <div><dt>2014–2016</dt><dd>Project Engineer, Evergrande Group</dd></div></dl></div>
-      <div><h3>Education</h3><dl>
-        <div><dt>2021–2026</dt><dd>Ph.D., Computational Science and Geosciences, University of Oslo</dd></div>
-        <div><dt>2017–2020</dt><dd>M.Sc., Global Change Geography, Humboldt University of Berlin</dd></div>
-        <div><dt>2010–2014</dt><dd>B.Sc., Geographic Information Systems, Sun Yat-sen University</dd></div></dl></div>
-      <div><h3>Funding</h3><dl>
-        <div><dt>2021–2024</dt><dd>Marie Curie doctoral fellowship, NOK 1,500,000</dd></div>
-        <div><dt>2021–2024</dt><dd>CompSci training programme, NOK 150,000</dd></div>
-        <div><dt>2023</dt><dd>Industrial liaison funding, NOK 12,000</dd></div></dl></div>
-      <div><h3>Tools and languages</h3>
-        <p>Python, R, MATLAB, Git, QGIS and ENVI. Particle and ensemble smoothers, Monte Carlo methods, uncertainty quantification, machine learning, satellite and reanalysis data. Claude Code and Codex for research coding.</p>
-        <p>Mandarin (native), English (proficient), Norwegian (beginner). Also a national second-rank marathon athlete.</p></div>
+      <div><h3>Methods and tools</h3><p>Particle and ensemble smoothers, Monte Carlo methods, uncertainty quantification, machine learning, satellite and reanalysis data. Python, R, MATLAB, Git, QGIS, ENVI, Claude Code and Codex.</p></div>
+      <div><h3>Funding</h3><ul><li>Marie Curie doctoral fellowship, NOK 1,500,000, 2021–2024</li><li>CompSci training programme, NOK 150,000, 2021–2024</li><li>Industrial liaison funding, NOK 12,000, 2023</li></ul></div>
+      <div><h3>Languages and more</h3><p>Mandarin (native), English (proficient), Norwegian (beginner). National second-rank marathon athlete.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band end" id="contact" aria-labelledby="c-h">
+<section class="band tint end" id="contact" aria-labelledby="c-h">
   <div class="wrap">
-    <div><h2 id="c-h">Bring me some new evidence</h2><p>I'm happy to talk about research, collaboration, or any problem where a model and the measurements disagree.</p></div>
+    <div><h2 id="c-h">Contact</h2><p class="lead">I'm happy to talk about research, collaboration, or any problem where a model and the measurements disagree.</p></div>
     <div><a class="mail" href="mailto:wenxuec@uio.no">wenxuec@uio.no</a><ul><li><a href="https://github.com/wenxuec">GitHub</a></li><li>Department of Geosciences, University of Oslo</li></ul></div>
   </div>
 </section>
