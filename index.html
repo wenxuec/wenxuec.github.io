@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://wenxuec.github.io/">
 <meta property="og:image" content="https://wenxuec.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="taiji.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SMKQGJEXE"></script>
 <script>
@@ -33,28 +33,25 @@ gtag('config', 'G-0SMKQGJEXE');
 <a class="skip" href="#content">Skip to content</a>
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a class="name" href="#" aria-label="Wenxue Cao, top of page"><img src="taiji.svg" alt=""><span>Wenxue Cao</span></a>
+    <a class="name" href="#" aria-label="Wenxue Cao, top of page">Wenxue Cao</a>
     <ul><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#publications">Papers</a></li><li><a href="#contact">Contact</a></li></ul>
   </div>
 </nav>
 
 <main id="content">
 <header class="hero" id="about">
+  <svg class="curves" aria-hidden="true"></svg>
   <div class="wrap">
     <div>
       <h1>Wenxue Cao</h1>
-      <p class="role">Researcher in Bayesian data assimilation, University of Oslo</p>
-      <p class="sum">I combine what models predict with what instruments see, and work out how much to trust each. I hold a Ph.D. in Computational Science and Geosciences, where I studied how to observe Arctic glaciers so that every measurement counts. I now carry the same reasoning into satellite data and AI systems.</p>
+      <p class="role">Researcher in computational science, data assimilation and Bayesian inference</p>
+      <p class="sum">I combine what models predict with what instruments see, and work out how much to trust each. At the University of Oslo I use this to understand Arctic glaciers, and I am carrying the same reasoning into satellite data and AI systems.</p>
       <div class="go"><a class="btn" href="#experience">See my experience</a><a href="#publications">Read my papers</a><a href="#contact">Contact me</a></div>
     </div>
-    <div class="bayes">
-      <div class="eq" role="group" aria-label="Bayes' rule: P of A given B equals P of B given A times P of A, divided by P of B">
-        <button data-t="posterior" aria-pressed="true">P(<i>A</i>|<i>B</i>)</button><span>=</span>
-        <span class="frac"><span><button data-t="likelihood" aria-pressed="false">P(<i>B</i>|<i>A</i>)</button><button data-t="prior" aria-pressed="false">P(<i>A</i>)</button></span><button data-t="evidence" aria-pressed="false">P(<i>B</i>)</button></span>
-      </div>
-      <p class="eqsay" aria-live="polite"><b>Posterior.</b> What to believe once the evidence is in.</p>
-      <a class="try" href="#idea">Try it with numbers</a>
-    </div>
+    <a class="eq" href="#idea" aria-label="Bayes' rule: posterior equals likelihood times prior, divided by evidence. See it work with numbers">
+      <span class="po">P(<i>A</i>|<i>B</i>)</span><span>=</span>
+      <span class="frac"><span><span class="li">P(<i>B</i>|<i>A</i>)</span> <span class="pr">P(<i>A</i>)</span></span><span>P(<i>B</i>)</span></span>
+    </a>
   </div>
 </header>
 
@@ -76,13 +73,12 @@ gtag('config', 'G-0SMKQGJEXE');
           <time>2021–2026</time>
           <h3>Ph.D. in Computational Science and Geosciences</h3>
           <p class="at">University of Oslo, Norway. Marie Curie doctoral fellowship</p>
-          <p>Measurements in the high Arctic are scarce and costly. I ran large ensembles of a physics-based model of Kongsvegen glacier, Svalbard, to test which observations improve it: how many, how good and when.</p>
-          <dl class="facts">
-            <div><dt>Up to 80%</dt><dd>average improvement in the accuracy score of simulated mass balance from one well-timed, high-quality observation</dd></div>
-            <div><dt>6 weeks</dt><dd>is how far the best moment to observe can shift between years of early and late melt</dd></div>
-            <div><dt>1,000</dt><dd>simulations in each ensemble, so that uncertainty is measured and not assumed</dd></div>
-          </dl>
-          <p>These results come from synthetic experiments (<a href="https://arxiv.org/abs/2609.08767">arXiv, 2026</a>). <a href="project-bayesian.html">Read about the research</a></p>
+          <p>My project asked how best to observe a glacier when measurements in the high Arctic are scarce and costly. I combined a physics-based model of Kongsvegen glacier, Svalbard, with simulated observations of its snow and surface through Bayesian data assimilation, to learn which measurements are worth making and when. <a href="project-bayesian.html">Read about the project</a></p>
+          <h4>Papers</h4>
+          <ul class="papers">
+            <li><a href="https://arxiv.org/abs/2609.08767">Quantity, quality, and timing: Guiding glacier data assimilation strategies in the high Arctic</a><br>arXiv preprint, 2026</li>
+            <li><a href="https://doi.org/10.1017/jog.2025.10101">Bayesian data assimilation on an Arctic glacier: learning from large ensemble twin experiments</a><br>Journal of Glaciology, 2025</li>
+          </ul>
         </article>
         <article class="job" id="thunder" data-name="AI systems">
           <time>2026</time>
@@ -169,7 +165,7 @@ gtag('config', 'G-0SMKQGJEXE');
       <p class="result" aria-live="polite"></p>
       <p class="note">Invented numbers, real arithmetic: a normal prior of 1.2 ± 0.4 m updated by one measurement.</p>
     </div>
-    <svg id="plot" viewBox="0 0 720 400" role="img" aria-label="Three curves: the prior, the evidence and the posterior between them"></svg>
+    <svg id="plot" viewBox="0 0 720 400" role="img" aria-label="Three curves: the prior, the likelihood and the posterior between them"></svg>
   </div>
 </section>
 
@@ -178,7 +174,7 @@ gtag('config', 'G-0SMKQGJEXE');
     <h2 id="gl-h">Skills and funding</h2>
     <div class="glance">
       <div><h3>Methods and tools</h3><p>Particle and ensemble smoothers, Monte Carlo methods, uncertainty quantification, machine learning, satellite and reanalysis data. Python, R, MATLAB, Git, QGIS, ENVI, Claude Code and Codex.</p></div>
-      <div><h3>Funding</h3><ul><li>Marie Curie doctoral fellowship, NOK 1,500,000, 2021–2024</li><li>CompSci training programme, NOK 150,000, 2021–2024</li><li>Industrial liaison funding, NOK 12,000, 2023</li></ul></div>
+      <div><h3>Funding</h3><ul><li>Marie Curie doctoral fellowship, 2021–2024</li><li>CompSci training programme, 2021–2024</li><li>Industrial liaison funding, 2023</li></ul></div>
       <div><h3>Languages and more</h3><p>Mandarin (native), English (proficient), Norwegian (beginner). National second-rank marathon athlete.</p></div>
     </div>
   </div>
