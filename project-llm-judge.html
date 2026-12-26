@@ -30,7 +30,7 @@
             max-width: 780px;
             margin: 0 auto;
             line-height: 1.85;
-            color: #1e293b;
+            color: #2c2520;
         }
         .article-body p {
             margin-bottom: 1.2rem;
@@ -47,7 +47,7 @@
         .article-body h3 {
             margin-top: 1.8rem;
             margin-bottom: 0.6rem;
-            color: #1e40af;
+            color: #1f6680;
             font-size: 1.1rem;
         }
         .article-meta {
@@ -76,7 +76,7 @@
         }
         .concept-box {
             background: linear-gradient(135deg, #fff4e3 0%, #ffe9c9 100%);
-            border-left: 4px solid #0ea5e9;
+            border-left: 4px solid #1f6680;
             border-radius: 0 8px 8px 0;
             padding: 1.2rem 1.5rem;
             margin: 1.5rem 0;
@@ -103,14 +103,14 @@
             padding: 1rem 1.2rem;
             box-shadow: 0 1px 4px rgba(0,0,0,0.04);
         }
-        .phase-card h4 {
+        .phase-card h3 {
             margin: 0 0 0.4rem 0;
             color: #2c2520;
             font-size: 0.95rem;
         }
         .phase-card .phase-num {
             display: inline-block;
-            background: #0ea5e9;
+            background: #1f6680;
             color: white;
             border-radius: 4px;
             padding: 0.05rem 0.4rem;
@@ -118,7 +118,7 @@
             font-weight: 600;
             margin-right: 0.4rem;
         }
-        .phase-card p { margin: 0; font-size: 0.88rem; color: #374151; }
+        .phase-card p { margin: 0; font-size: 0.88rem; color: #4a3f37; }
         .design-table {
             width: 100%;
             border-collapse: collapse;
@@ -157,11 +157,11 @@
             font-size: 0.82rem;
             font-weight: 600;
         }
-        .flow-node.input { background: #dbeafe; color: #1e40af; border: 2px solid #93c5fd; }
-        .flow-node.run { background: #ede9fe; color: #5b21b6; border: 2px solid #c4b5fd; }
-        .flow-node.judge { background: #fef3c7; color: #92400e; border: 2px solid #fcd34d; }
-        .flow-node.attr { background: #fde2e1; color: #b91c1c; border: 2px solid #fca5a5; }
-        .flow-node.out { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+        .flow-node.input { background: #fff; color: #2c2520; border: 1px solid #e3c9a0; }
+        .flow-node.run { background: #fff; color: #2c2520; border: 1px solid #e3c9a0; }
+        .flow-node.judge { background: #fff; color: #2c2520; border: 1px solid #e3c9a0; }
+        .flow-node.attr { background: #fff; color: #2c2520; border: 1px solid #e3c9a0; }
+        .flow-node.out { background: #fff; color: #2c2520; border: 1px solid #e3c9a0; }
         .flow-arrow { color: #6b5e53; font-size: 1.3rem; font-weight: bold; }
         .github-box {
             background: #0f172a;
@@ -186,14 +186,14 @@
         }
         .github-box a:hover { background: #e8b678; }
         .limit-list {
-            background: #fff7ed;
-            border-left: 4px solid #f59e0b;
+            background: #fff4e3;
+            border-left: 4px solid #b8480b;
             border-radius: 0 8px 8px 0;
             padding: 1rem 1.3rem;
             margin: 1.5rem 0;
         }
         .limit-list strong {
-            color: #92400e;
+            color: #963a08;
             font-size: 0.88rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -218,7 +218,7 @@
         </div>
     </nav>
 
-    <div class="project-page">
+    <main class="project-page">
         <div class="project-header">
             <a href="index.html#projects" class="back-link">← Back to projects</a>
             <h1>LLM as a Judge for AI Agent Evaluation</h1>
@@ -235,7 +235,7 @@
             <div class="article-body">
 
                 <div class="article-meta">
-                    <span>April 2026 · Updated August 2026</span>
+                    <span>April 2026 · Updated December 2026</span>
                     <span>Wenxue Cao</span>
                     <span>AI Evaluation · LLM-as-Judge · Agentic Systems</span>
                 </div>
@@ -272,27 +272,27 @@
 
                 <div class="phase-grid">
                     <div class="phase-card">
-                        <h4><span class="phase-num">1</span>Scope</h4>
+                        <h3><span class="phase-num">1</span>Scope</h3>
                         <p>Clarify what system is being evaluated, what "good" looks like, what ground truth is available, and the deployment context (research, production, regulated).</p>
                     </div>
                     <div class="phase-card">
-                        <h4><span class="phase-num">2</span>Rubric Design</h4>
+                        <h3><span class="phase-num">2</span>Rubric Design</h3>
                         <p>For each criterion: operational definition, step-level or trajectory-level, binary / 3-point / 5-point / numeric scale, failure modes caught, bias risks flagged.</p>
                     </div>
                     <div class="phase-card">
-                        <h4><span class="phase-num">3</span>Judge Prompts</h4>
+                        <h3><span class="phase-num">3</span>Judge Prompts</h3>
                         <p>One prompt per criterion. Role, definition, scale anchors, structured JSON output, rationale-before-score ordering. Bias controls baked in.</p>
                     </div>
                     <div class="phase-card">
-                        <h4><span class="phase-num">4</span>Harness Generation</h4>
+                        <h3><span class="phase-num">4</span>Harness Generation</h3>
                         <p>Runnable Python harness on the Anthropic SDK. Runs judges against the dataset, writes structured JSON you can diff across releases.</p>
                     </div>
                     <div class="phase-card">
-                        <h4><span class="phase-num">5</span>Attribution &amp; Automation</h4>
+                        <h3><span class="phase-num">5</span>Attribution &amp; Automation</h3>
                         <p>Per-step influence weights for each criterion. Content-addressed cache so new examples run incrementally; a polling watcher re-triggers on change.</p>
                     </div>
                     <div class="phase-card">
-                        <h4><span class="phase-num">6</span>Calibration</h4>
+                        <h3><span class="phase-num">6</span>Calibration</h3>
                         <p>20–50 human-labelled examples, Cohen's kappa (categorical) or Spearman (ordinal). Judge agreement below threshold sends you back to step 3.</p>
                     </div>
                 </div>
@@ -357,13 +357,13 @@
 
                 <p><strong>Verifier first, judge second.</strong> The clearest shift in 2026 evaluation practice is hybrid routing. When an output can be checked deterministically, by a schema validator, a compiler, a test suite, or an exact-match rule, the right tool is that verifier, not a language model. LLM judges are reserved for the qualities no program can check, such as reasoning quality, appropriate tool selection, and graceful failure handling. Anthropic's January 2026 engineering guide <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank">Demystifying Evals for AI Agents</a> codifies the same doctrine for agents specifically: grade the task outcome and the resulting environment state first — tests pass, the refund record exists, the target page changed — then use transcript review and judges to understand <em>why</em> the result happened. The harness generated by this skill fits that split naturally, since any criterion can be backed by a plain Python check instead of a judge prompt.</p>
 
-                <p><strong>The judge itself is now benchmarked.</strong> Until recently, "can an LLM judge reliably verify a rubric?" was answered by intuition. <a href="https://arxiv.org/abs/2606.29920" target="_blank">RuVerBench</a> (June 2026) is the first benchmark to test it directly for agentic outputs: 2,458 instances across deep research and agentic coding, each pairing a model output and a rubric with a human-annotated verdict. The findings are sobering and practical. Even frontier judges exhibit substantial noise against human labels; weaker judges are highly sensitive to prompt phrasing; batching multiple rubric checks into one call trades accuracy for cost; and majority voting helps, but with diminishing returns. This is empirical confirmation of the position this skill takes: judge agreement must be measured, not assumed — which is exactly what the mandatory calibration phase exists to do.</p>
+                <p><strong>The judge itself is now benchmarked.</strong> Until recently, "can an LLM judge reliably verify a rubric?" was answered by intuition. <a href="https://arxiv.org/abs/2606.29920" target="_blank">RuVerBench</a> (June 2026) is the first benchmark to test it directly for agentic outputs: 2,458 instances across deep research and agentic coding, each pairing a model output and a rubric with a human-annotated verdict. The findings are sobering and practical. Frontier judges perform well but still show substantial noise; weaker judges are highly sensitive to prompt phrasing; batching multiple rubric checks into one call trades accuracy for cost; and majority voting helps, but with diminishing returns. This is empirical confirmation of the position this skill takes: judge agreement must be measured, not assumed — which is exactly what the mandatory calibration phase exists to do.</p>
 
                 <p><strong>From evaluation to reward.</strong> Rubrics are no longer only measurement infrastructure — they are becoming training infrastructure. A growing line of 2026 work feeds rubric-based verdicts back into reinforcement learning and preference optimisation as dense reward signals. <a href="https://arxiv.org/abs/2603.21362" target="_blank">AdaRubric</a> (March 2026) is a representative example: it generates task-adaptive evaluation dimensions per task, scores trajectories step by step, and reports that models preference-trained on those rubric verdicts improve task success by 6.8–8.5% over baselines. The consequence is that a badly designed rubric no longer just misreports quality — it can now train the wrong behaviour into the model. Rubric design rigour, the core of this skill, is becoming higher-stakes, not lower.</p>
 
                 <p><strong>From judge to agent-as-a-judge.</strong> <a href="https://arxiv.org/abs/2410.10934" target="_blank">Zhuge et al.</a> extend the judge from a single model call to an evaluating agent that can probe the trajectory, inspect artefacts, and gather evidence before scoring. On their DevAI benchmark of 55 code generation tasks with hierarchical requirements, the agentic judge dramatically outperformed a single-pass LLM judge and matched their human evaluation baseline. The direction is consistent with this skill's step-level design, and a natural upgrade path is to let each per-criterion judge call tools rather than read a static transcript.</p>
 
-                <p><strong>Single-pass judging overloads on long trajectories.</strong> Recent work on agentic evaluation converges on the same diagnosis. One judge reading an entire multi-step trajectory suffers cognitive overload, and cannot reliably see whether the right tool was called or whether the agent looped. This is precisely why the skill scores per criterion with dedicated prompts and attributes verdicts to individual steps, rather than asking one judge for one monolithic score. Reported judge-to-human agreement for well-built rubrics now sits around 85%, above typical human-to-human agreement, which is also why the calibration phase targets that range before any production use.</p>
+                <p><strong>Single-pass judging overloads on long trajectories.</strong> Recent work on agentic evaluation converges on the same diagnosis. One judge reading an entire multi-step trajectory suffers cognitive overload, and cannot reliably see whether the right tool was called or whether the agent looped. This is precisely why the skill scores per criterion with dedicated prompts and attributes verdicts to individual steps, rather than asking one judge for one monolithic score. Agreement with human reviewers still varies with the rubric and the task, which is why calibration comes before any production use.</p>
 
                 <h2>Honest Limits</h2>
 
@@ -392,7 +392,7 @@
 
             </div>
         </div>
-    </div>
+    </main>
 
     <footer>
         <p><a href="index.html#projects">More projects</a> &nbsp; <a href="index.html#contact">Contact</a></p>

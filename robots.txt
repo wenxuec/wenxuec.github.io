@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wenxuec.github.io/sitemap.xml

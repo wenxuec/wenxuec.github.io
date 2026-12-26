@@ -34,11 +34,11 @@
         </div>
     </nav>
 
-    <div class="project-page">
+    <main class="project-page">
         <div class="project-header">
             <a href="index.html#projects" class="back-link">← Back to projects</a>
             <h1>Bayesian Data Assimilation on Arctic Glaciers</h1>
-            <p class="project-subtitle">Which observations of a glacier are worth making, and when?</p>
+            <p class="project-subtitle">A framework that shows which observations of a glacier are worth making, and when</p>
         </div>
         <dl class="update">
             <div><dt>Prior <span>P(<i>A</i>)</span></dt><dd>A physics-based model already gives a plausible glacier, with unknown errors in its weather and parameters.</dd></div>
@@ -56,42 +56,42 @@
             <section class="project-section">
                 <h2>How it works</h2>
                 <div class="workflow-container">
-                    <div class="workflow-step"><div class="step-content"><h4>Simulate</h4><p>Run a large ensemble of a full energy balance model of Kongsvegen glacier, Svalbard</p></div></div>
+                    <div class="workflow-step"><div class="step-content"><h3>Simulate</h3><p>Run a large ensemble of a full energy balance model of Kongsvegen glacier, Svalbard</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step"><div class="step-content"><h4>Observe</h4><p>Draw noisy synthetic observations from a run treated as the truth</p></div></div>
+                    <div class="workflow-step"><div class="step-content"><h3>Observe</h3><p>Draw noisy synthetic observations from a run treated as the truth</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step"><div class="step-content"><h4>Update</h4><p>Weight or shift the ensemble towards what was observed</p></div></div>
+                    <div class="workflow-step"><div class="step-content"><h3>Update</h3><p>Weight or shift the ensemble towards what was observed</p></div></div>
                     <div class="workflow-arrow">→</div>
-                    <div class="workflow-step"><div class="step-content"><h4>Score</h4><p>Compare with the known truth, including the stated uncertainty</p></div></div>
+                    <div class="workflow-step"><div class="step-content"><h3>Score</h3><p>Compare with the known truth, including the stated uncertainty</p></div></div>
                 </div>
                 <p>These are called twin experiments. Because the truth is known, the value of every observation can be measured. The model is the CryoGrid community model. The updates use two methods: the particle batch smoother, which reweights the ensemble members, and the ensemble smoother, which shifts them.</p>
             </section>
             <section class="project-section">
                 <h2>What I found</h2>
                 <div class="component-grid findings">
-                    <div class="component-card"><h4>Two views beat one</h4><p>Using albedo and snow depth together improved simulation skill by up to 86% over the prior in some parts of the glacier. <em>(Journal of Glaciology, 2025)</em></p></div>
-                    <div class="component-card"><h4>One good moment</h4><p>A single high-quality observation at the best time gave average improvements of up to 80%. <em>(arXiv, 2026)</em></p></div>
-                    <div class="component-card"><h4>The moment moves</h4><p>The best observing window shifts by up to six weeks between years of early and late melt. <em>(arXiv, 2026)</em></p></div>
-                    <div class="component-card"><h4>More can hurt</h4><p>High on the glacier, extra snow depth observations made results worse, because too few ensemble members still fitted them. <em>(arXiv, 2026)</em></p></div>
+                    <div class="component-card"><h3>Two views beat one</h3><p>Using albedo and snow depth together improved simulation skill by up to 86% over the prior in some parts of the glacier. <em>(Journal of Glaciology, 2025)</em></p></div>
+                    <div class="component-card"><h3>One good moment</h3><p>A single high-quality observation at the best time gave average improvements of up to 80%. <em>(arXiv, 2026)</em></p></div>
+                    <div class="component-card"><h3>The moment moves</h3><p>The best observing window shifts by up to six weeks between years of early and late melt. <em>(arXiv, 2026)</em></p></div>
+                    <div class="component-card"><h3>More can hurt</h3><p>High on the glacier, extra snow depth observations made results worse, because too few ensemble members still fitted them. <em>(arXiv, 2026)</em></p></div>
                 </div>
             </section>
             <section class="project-section">
-                <h2>What it does not show yet</h2>
-                <p>All of this uses synthetic observations on one glacier. The percentages describe those experiments and are not a forecast for other glaciers. Testing with real observations is a necessary next step.</p>
+                <h2>Where it goes next</h2>
+                <p>The framework is not tied to one glacier or one model. It can plan field campaigns, decide when a satellite image is worth acquiring, and guide monitoring wherever measurements are scarce. The next step is to run it with real observations, on more glaciers.</p>
             </section>
             <section class="project-section">
                 <h2>Papers</h2>
                 <div class="pub-box">
-                    <h4>Quantity, quality, and timing: Guiding glacier data assimilation strategies in the high Arctic</h4>
+                    <h3>Quantity, quality, and timing: Guiding glacier data assimilation strategies in the high Arctic</h3>
                     <p><strong>Cao W</strong>, Aalstad K, Schmidt LS, Schuler TV. arXiv preprint, 2026. <a class="inline-link" href="https://arxiv.org/abs/2609.08767">Read on arXiv</a></p>
                 </div>
                 <div class="pub-box">
-                    <h4>Bayesian data assimilation on an Arctic glacier: learning from large ensemble twin experiments</h4>
+                    <h3>Bayesian data assimilation on an Arctic glacier: learning from large ensemble twin experiments</h3>
                     <p><strong>Cao W</strong>, Aalstad K, Schmidt LS, Westermann S, Schuler TV. Journal of Glaciology 71, e121, 2025. <a class="inline-link" href="https://doi.org/10.1017/jog.2025.10101">Read the article</a></p>
                 </div>
             </section>
         </div>
-    </div>
+    </main>
 
     <footer>
         <p><a href="index.html#projects">More projects</a> &nbsp; <a href="index.html#contact">Contact</a></p>

@@ -133,7 +133,7 @@ body {
     border: 2px solid #1f6680;
 }
 
-.step-content h4 {
+.step-content h3 {
     color: #2c2520;
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
@@ -185,7 +185,7 @@ body {
     font-weight: bold;
 }
 
-.component-card h4 {
+.component-card h3 {
     color: #2c2520;
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
@@ -241,11 +241,11 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.esg-e { border-color: #22c55e; }
+.esg-e { border-color: #2f7d4f; }
 
-.esg-s { border-color: #f59e0b; }
+.esg-s { border-color: #b8480b; }
 
-.esg-g { border-color: #8b5cf6; }
+.esg-g { border-color: #6b4fa3; }
 
 .esg-label {
     width: 40px;
@@ -260,13 +260,13 @@ body {
     color: white;
 }
 
-.esg-e .esg-label { background: #22c55e; }
+.esg-e .esg-label { background: #2f7d4f; }
 
-.esg-s .esg-label { background: #f59e0b; }
+.esg-s .esg-label { background: #b8480b; }
 
-.esg-g .esg-label { background: #8b5cf6; }
+.esg-g .esg-label { background: #6b4fa3; }
 
-.esg-item h4 {
+.esg-item h3 {
     color: #2c2520;
     margin-bottom: 0.5rem;
 }
@@ -305,11 +305,11 @@ body {
     justify-content: center;
 }
 
-.cmap-e { background: #22c55e; }
+.cmap-e { background: #2f7d4f; }
 
-.cmap-s { background: #f59e0b; }
+.cmap-s { background: #b8480b; }
 
-.cmap-g { background: #8b5cf6; }
+.cmap-g { background: #6b4fa3; }
 
 .cmap-stage {
     display: flex;
@@ -333,11 +333,11 @@ body {
     line-height: 1.45;
 }
 
-.cell-e { border-left-color: #22c55e; }
+.cell-e { border-left-color: #2f7d4f; }
 
-.cell-s { border-left-color: #f59e0b; }
+.cell-s { border-left-color: #b8480b; }
 
-.cell-g { border-left-color: #8b5cf6; }
+.cell-g { border-left-color: #6b4fa3; }
 
 .value-chain {
     display: flex;
@@ -357,7 +357,7 @@ body {
     text-align: center;
 }
 
-.chain-step h4 {
+.chain-step h3 {
     color: #2c2520;
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
@@ -387,7 +387,7 @@ body {
     padding: 1.25rem;
 }
 
-.theme-card h4 {
+.theme-card h3 {
     color: #2c2520;
     font-size: 0.95rem;
     margin-bottom: 0.5rem;
@@ -406,7 +406,7 @@ body {
     text-align: center;
 }
 
-.pub-box h4 {
+.pub-box h3 {
     color: #2c2520;
     margin-bottom: 0.75rem;
 }
@@ -462,11 +462,11 @@ body {
         margin-bottom: 0.25rem;
     }
 
-.cell-e::before { color: #22c55e; }
+.cell-e::before { color: #2f7d4f; }
 
-.cell-s::before { color: #f59e0b; }
+.cell-s::before { color: #b8480b; }
 
-.cell-g::before { color: #8b5cf6; }
+.cell-g::before { color: #6b4fa3; }
 }
 
 /* Frame shared with the homepage */
@@ -490,7 +490,16 @@ body { font-size: 17px; overflow-x: clip; }
 .workflow-step, .chain-step { flex: 1 1 150px; width: auto; padding: 1.2rem; }
 .workflow-arrow, .chain-arrow { align-self: center; }
 .step-content p, .chain-step p { font-size: .92rem; line-height: 1.5; }
-.article-body { margin-inline: 0; padding-inline: 0; }
+main .article-body { max-width: none; margin: 0; line-height: 1.65; color: #2c2520; }
+main .article-body p { font-size: 17px; max-width: 72ch; }
+main .article-body h2 { font-size: 30px; line-height: 1.15; border: 0; padding: 0; margin: 56px 0 16px; }
+main .article-body p a, main .article-body li a { color: #1f6680; }
+main .article-meta { margin-bottom: 16px; padding-bottom: 0; border: 0; }
+main .article-body .github-box { background: #fff4e3; color: #2c2520; }
+main .article-body .github-box strong { color: #2c2520; }
+main .article-body .github-box a { background: #b8480b; color: #fff; white-space: nowrap; }
+main .article-body .github-box a:hover { background: #963a08; }
+.project-section p { line-height: 1.65; }
 .findings { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .findings .component-card { text-align: left; }
 .pub-box { margin-top: 14px; }
@@ -511,6 +520,10 @@ footer a { color: #1f6680; }
     .top ul { gap: clamp(10px, 3.4vw, 17px); font-size: clamp(14px, 4vw, 15.5px); }
     .update { grid-template-columns: minmax(0, 1fr); }
     .workflow-step, .chain-step { width: 100%; flex: none; }
+}
+@media (max-width: 700px) {
+    main .benchmark-table, main .design-table { display: block; overflow-x: auto; font-size: .84rem; }
+    main .benchmark-table th, main .benchmark-table td, main .design-table th, main .design-table td { padding: .55rem .5rem; }
 }
 @media print { .top, footer { display: none; } }
 @media (max-width: 359px) { .top .wrap { gap: 8px; padding: 0 14px; } .top ul { gap: 8px; font-size: 13.5px; } }

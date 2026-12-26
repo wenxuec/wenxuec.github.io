@@ -68,7 +68,9 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.012em}
 /* projects and papers */
 .more{list-style:none;margin-top:24px}
 .more li{border-top:1px solid var(--line)}
-.more a{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.2fr) 24px;gap:26px;padding:22px 0;color:inherit;text-decoration:none;align-items:baseline}
+.more a{display:grid;grid-template-columns:160px minmax(0,1fr) minmax(0,1.1fr) 24px;gap:34px;padding:22px 0;color:inherit;text-decoration:none;align-items:center}
+.more svg{width:160px;height:90px;border-radius:10px;background:var(--tint);display:block}
+.glance li span{white-space:nowrap}
 .more a:hover h3,.more a:hover i{color:var(--sun)}
 .more em{font-style:normal;color:var(--mute);font-size:15.5px}
 .more p{color:var(--mute)}
@@ -103,8 +105,9 @@ footer{color:var(--mute);font-size:15px;padding:22px 0;border-top:1px solid var(
 .hero .wrap{min-height:0;padding-bottom:230px}
 .eq{margin-top:4px;font-size:clamp(30px,9vw,44px)}
 .glance{grid-template-columns:minmax(0,1fr)}
-.more a{grid-template-columns:minmax(0,1fr) 24px;gap:4px 16px}
-.more em,.more h3,.more p{grid-column:1}.more i{grid-column:2;grid-row:2}
+.more a{grid-template-columns:112px minmax(0,1fr);gap:10px 18px}
+.more svg{width:112px;height:63px}
+.more p{grid-column:1/-1}.more i{display:none}
 .pubs li{grid-template-columns:minmax(0,1fr);gap:4px}
 }
 @media(max-width:600px){
