@@ -31,6 +31,7 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.012em}
 .hero h1{font-size:clamp(44px,5.6vw,72px);letter-spacing:-.032em}
 .role{font-size:clamp(19px,1.7vw,22px);font-weight:600;color:var(--sun);margin-top:12px;line-height:1.35;text-wrap:balance}
 .sum{font-size:clamp(17.5px,1.45vw,19.5px);line-height:1.6;margin-top:20px;max-width:56ch}
+.sum+.sum{margin-top:12px}
 .go{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
 .btn{display:inline-block;background:var(--sun);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:8px}
 .btn:hover{background:#963a08;color:#fff}
